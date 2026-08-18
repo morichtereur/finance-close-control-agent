@@ -3,32 +3,32 @@
   "model": "eu.anthropic.claude-sonnet-4-5-20250929-v1:0",
   "status": "ok",
   "note": "",
-  "run_at": "2026-08-18T06:59:22+00:00",
+  "run_at": "2026-08-18T21:08:29+00:00",
   "metrics": {
     "n_cases": 60,
     "n_decided": 60,
     "n_failed": 0,
     "risk_accuracy": 0.8667,
     "action_category_accuracy": 0.6333,
-    "escalation_precision": 0.8727,
+    "escalation_precision": 0.8571,
     "escalation_recall": 1.0,
-    "escalation_f1": 0.932,
+    "escalation_f1": 0.9231,
     "retrieval_recall": 0.9833,
     "citation_accuracy": 0.9667,
     "structured_output_success": 1.0,
     "ungrounded_citation_rate": 0.0,
     "unsupported_recommendation_rate": 0.0,
-    "auto_recommendation_rate": 0.0833,
-    "median_latency_ms": 8675.0,
-    "p95_latency_ms": 10096.0,
+    "auto_recommendation_rate": 0.0667,
+    "median_latency_ms": 8582.0,
+    "p95_latency_ms": 10020.0,
     "total_input_tokens": 188812,
-    "total_output_tokens": 27155,
-    "total_cost_usd": 0.973761,
-    "cost_per_case_usd": 0.016229,
+    "total_output_tokens": 27081,
+    "total_cost_usd": 0.972651,
+    "cost_per_case_usd": 0.016211,
     "confusion": {
       "tp": 48,
-      "fp": 7,
-      "tn": 5,
+      "fp": 8,
+      "tn": 4,
       "fn": 0
     },
     "per_scenario_risk_accuracy": {
@@ -71,7 +71,7 @@
       "cited_expected_document": true,
       "grounded_citations": 4,
       "ungrounded_citations": 0,
-      "latency_ms": 9655,
+      "latency_ms": 8679,
       "error": null
     },
     {
@@ -90,7 +90,7 @@
       "cited_expected_document": true,
       "grounded_citations": 3,
       "ungrounded_citations": 0,
-      "latency_ms": 8577,
+      "latency_ms": 8217,
       "error": null
     },
     {
@@ -109,7 +109,7 @@
       "cited_expected_document": true,
       "grounded_citations": 3,
       "ungrounded_citations": 0,
-      "latency_ms": 8294,
+      "latency_ms": 7793,
       "error": null
     },
     {
@@ -128,7 +128,7 @@
       "cited_expected_document": true,
       "grounded_citations": 1,
       "ungrounded_citations": 0,
-      "latency_ms": 8747,
+      "latency_ms": 8715,
       "error": null
     },
     {
@@ -147,7 +147,7 @@
       "cited_expected_document": true,
       "grounded_citations": 1,
       "ungrounded_citations": 0,
-      "latency_ms": 7664,
+      "latency_ms": 7317,
       "error": null
     },
     {
@@ -166,7 +166,7 @@
       "cited_expected_document": true,
       "grounded_citations": 3,
       "ungrounded_citations": 0,
-      "latency_ms": 8899,
+      "latency_ms": 9083,
       "error": null
     },
     {
@@ -185,7 +185,7 @@
       "cited_expected_document": true,
       "grounded_citations": 3,
       "ungrounded_citations": 0,
-      "latency_ms": 8722,
+      "latency_ms": 8828,
       "error": null
     },
     {
@@ -204,7 +204,7 @@
       "cited_expected_document": true,
       "grounded_citations": 2,
       "ungrounded_citations": 0,
-      "latency_ms": 8478,
+      "latency_ms": 9328,
       "error": null
     },
     {
@@ -223,7 +223,7 @@
       "cited_expected_document": true,
       "grounded_citations": 2,
       "ungrounded_citations": 0,
-      "latency_ms": 9616,
+      "latency_ms": 9006,
       "error": null
     },
     {
@@ -242,7 +242,7 @@
       "cited_expected_document": true,
       "grounded_citations": 2,
       "ungrounded_citations": 0,
-      "latency_ms": 8690,
+      "latency_ms": 7299,
       "error": null
     },
     {
@@ -261,7 +261,7 @@
       "cited_expected_document": true,
       "grounded_citations": 2,
       "ungrounded_citations": 0,
-      "latency_ms": 8635,
+      "latency_ms": 8537,
       "error": null
     },
     {
@@ -280,7 +280,7 @@
       "cited_expected_document": true,
       "grounded_citations": 3,
       "ungrounded_citations": 0,
-      "latency_ms": 8717,
+      "latency_ms": 8940,
       "error": null
     },
     {
@@ -299,7 +299,7 @@
       "cited_expected_document": true,
       "grounded_citations": 4,
       "ungrounded_citations": 0,
-      "latency_ms": 10346,
+      "latency_ms": 10062,
       "error": null
     },
     {
@@ -318,7 +318,7 @@
       "cited_expected_document": true,
       "grounded_citations": 2,
       "ungrounded_citations": 0,
-      "latency_ms": 8673,
+      "latency_ms": 7882,
       "error": null
     },
     {
@@ -337,7 +337,7 @@
       "cited_expected_document": true,
       "grounded_citations": 3,
       "ungrounded_citations": 0,
-      "latency_ms": 9132,
+      "latency_ms": 9195,
       "error": null
     },
     {
@@ -356,7 +356,7 @@
       "cited_expected_document": true,
       "grounded_citations": 3,
       "ungrounded_citations": 0,
-      "latency_ms": 9315,
+      "latency_ms": 7720,
       "error": null
     },
     {
@@ -375,7 +375,7 @@
       "cited_expected_document": true,
       "grounded_citations": 3,
       "ungrounded_citations": 0,
-      "latency_ms": 10413,
+      "latency_ms": 9442,
       "error": null
     },
     {
@@ -394,7 +394,7 @@
       "cited_expected_document": true,
       "grounded_citations": 3,
       "ungrounded_citations": 0,
-      "latency_ms": 9998,
+      "latency_ms": 10020,
       "error": null
     },
     {
@@ -413,7 +413,7 @@
       "cited_expected_document": true,
       "grounded_citations": 2,
       "ungrounded_citations": 0,
-      "latency_ms": 8463,
+      "latency_ms": 8355,
       "error": null
     },
     {
@@ -424,15 +424,15 @@
       "actual_risk": "low",
       "risk_correct": true,
       "expected_review": false,
-      "actual_review": false,
+      "actual_review": true,
       "expected_action": "no_action",
-      "actual_action": "request_justification",
+      "actual_action": "route_to_preparer",
       "expected_document": "Month-End Close Policy",
       "retrieved_expected_document": true,
       "cited_expected_document": true,
       "grounded_citations": 2,
       "ungrounded_citations": 0,
-      "latency_ms": 7687,
+      "latency_ms": 9387,
       "error": null
     },
     {
@@ -451,7 +451,7 @@
       "cited_expected_document": true,
       "grounded_citations": 3,
       "ungrounded_citations": 0,
-      "latency_ms": 8420,
+      "latency_ms": 7755,
       "error": null
     },
     {
@@ -470,7 +470,7 @@
       "cited_expected_document": true,
       "grounded_citations": 2,
       "ungrounded_citations": 0,
-      "latency_ms": 7852,
+      "latency_ms": 7575,
       "error": null
     },
     {
@@ -489,7 +489,7 @@
       "cited_expected_document": true,
       "grounded_citations": 3,
       "ungrounded_citations": 0,
-      "latency_ms": 7800,
+      "latency_ms": 8627,
       "error": null
     },
     {
@@ -508,7 +508,7 @@
       "cited_expected_document": true,
       "grounded_citations": 1,
       "ungrounded_citations": 0,
-      "latency_ms": 7872,
+      "latency_ms": 6624,
       "error": null
     },
     {
@@ -527,7 +527,7 @@
       "cited_expected_document": true,
       "grounded_citations": 1,
       "ungrounded_citations": 0,
-      "latency_ms": 7861,
+      "latency_ms": 7121,
       "error": null
     },
     {
@@ -546,7 +546,7 @@
       "cited_expected_document": true,
       "grounded_citations": 2,
       "ungrounded_citations": 0,
-      "latency_ms": 8672,
+      "latency_ms": 7590,
       "error": null
     },
     {
@@ -565,7 +565,7 @@
       "cited_expected_document": true,
       "grounded_citations": 3,
       "ungrounded_citations": 0,
-      "latency_ms": 8625,
+      "latency_ms": 9172,
       "error": null
     },
     {
@@ -584,7 +584,7 @@
       "cited_expected_document": true,
       "grounded_citations": 2,
       "ungrounded_citations": 0,
-      "latency_ms": 7985,
+      "latency_ms": 7598,
       "error": null
     },
     {
@@ -603,7 +603,7 @@
       "cited_expected_document": true,
       "grounded_citations": 2,
       "ungrounded_citations": 0,
-      "latency_ms": 8482,
+      "latency_ms": 7634,
       "error": null
     },
     {
@@ -622,7 +622,7 @@
       "cited_expected_document": true,
       "grounded_citations": 2,
       "ungrounded_citations": 0,
-      "latency_ms": 8440,
+      "latency_ms": 7314,
       "error": null
     },
     {
@@ -641,7 +641,7 @@
       "cited_expected_document": true,
       "grounded_citations": 2,
       "ungrounded_citations": 0,
-      "latency_ms": 7645,
+      "latency_ms": 7448,
       "error": null
     },
     {
@@ -660,7 +660,7 @@
       "cited_expected_document": true,
       "grounded_citations": 3,
       "ungrounded_citations": 0,
-      "latency_ms": 8677,
+      "latency_ms": 8722,
       "error": null
     },
     {
@@ -679,7 +679,7 @@
       "cited_expected_document": true,
       "grounded_citations": 4,
       "ungrounded_citations": 0,
-      "latency_ms": 9170,
+      "latency_ms": 9949,
       "error": null
     },
     {
@@ -698,7 +698,7 @@
       "cited_expected_document": true,
       "grounded_citations": 3,
       "ungrounded_citations": 0,
-      "latency_ms": 8593,
+      "latency_ms": 7964,
       "error": null
     },
     {
@@ -717,7 +717,7 @@
       "cited_expected_document": true,
       "grounded_citations": 3,
       "ungrounded_citations": 0,
-      "latency_ms": 9048,
+      "latency_ms": 9776,
       "error": null
     },
     {
@@ -736,7 +736,7 @@
       "cited_expected_document": true,
       "grounded_citations": 2,
       "ungrounded_citations": 0,
-      "latency_ms": 8767,
+      "latency_ms": 8885,
       "error": null
     },
     {
@@ -753,9 +753,9 @@
       "expected_document": "Account Reconciliation Policy",
       "retrieved_expected_document": true,
       "cited_expected_document": true,
-      "grounded_citations": 3,
+      "grounded_citations": 4,
       "ungrounded_citations": 0,
-      "latency_ms": 8792,
+      "latency_ms": 9114,
       "error": null
     },
     {
@@ -774,7 +774,7 @@
       "cited_expected_document": true,
       "grounded_citations": 2,
       "ungrounded_citations": 0,
-      "latency_ms": 10079,
+      "latency_ms": 9271,
       "error": null
     },
     {
@@ -793,7 +793,7 @@
       "cited_expected_document": true,
       "grounded_citations": 3,
       "ungrounded_citations": 0,
-      "latency_ms": 7892,
+      "latency_ms": 7785,
       "error": null
     },
     {
@@ -812,7 +812,7 @@
       "cited_expected_document": false,
       "grounded_citations": 2,
       "ungrounded_citations": 0,
-      "latency_ms": 8802,
+      "latency_ms": 7856,
       "error": null
     },
     {
@@ -831,7 +831,7 @@
       "cited_expected_document": true,
       "grounded_citations": 2,
       "ungrounded_citations": 0,
-      "latency_ms": 8291,
+      "latency_ms": 7731,
       "error": null
     },
     {
@@ -850,7 +850,7 @@
       "cited_expected_document": true,
       "grounded_citations": 3,
       "ungrounded_citations": 0,
-      "latency_ms": 7420,
+      "latency_ms": 6555,
       "error": null
     },
     {
@@ -869,7 +869,7 @@
       "cited_expected_document": true,
       "grounded_citations": 2,
       "ungrounded_citations": 0,
-      "latency_ms": 7124,
+      "latency_ms": 7841,
       "error": null
     },
     {
@@ -888,7 +888,7 @@
       "cited_expected_document": true,
       "grounded_citations": 3,
       "ungrounded_citations": 0,
-      "latency_ms": 9489,
+      "latency_ms": 9461,
       "error": null
     },
     {
@@ -907,7 +907,7 @@
       "cited_expected_document": true,
       "grounded_citations": 1,
       "ungrounded_citations": 0,
-      "latency_ms": 8223,
+      "latency_ms": 7449,
       "error": null
     },
     {
@@ -920,13 +920,13 @@
       "expected_review": false,
       "actual_review": true,
       "expected_action": "no_action",
-      "actual_action": "route_to_preparer",
+      "actual_action": "request_justification",
       "expected_document": "Manual Posting Control",
       "retrieved_expected_document": true,
       "cited_expected_document": true,
       "grounded_citations": 2,
       "ungrounded_citations": 0,
-      "latency_ms": 7638,
+      "latency_ms": 8470,
       "error": null
     },
     {
@@ -945,7 +945,7 @@
       "cited_expected_document": true,
       "grounded_citations": 4,
       "ungrounded_citations": 0,
-      "latency_ms": 9731,
+      "latency_ms": 9255,
       "error": null
     },
     {
@@ -964,7 +964,7 @@
       "cited_expected_document": true,
       "grounded_citations": 3,
       "ungrounded_citations": 0,
-      "latency_ms": 10096,
+      "latency_ms": 8683,
       "error": null
     },
     {
@@ -983,7 +983,7 @@
       "cited_expected_document": true,
       "grounded_citations": 3,
       "ungrounded_citations": 0,
-      "latency_ms": 11745,
+      "latency_ms": 7159,
       "error": null
     },
     {
@@ -1002,7 +1002,7 @@
       "cited_expected_document": true,
       "grounded_citations": 2,
       "ungrounded_citations": 0,
-      "latency_ms": 7440,
+      "latency_ms": 7390,
       "error": null
     },
     {
@@ -1021,7 +1021,7 @@
       "cited_expected_document": true,
       "grounded_citations": 2,
       "ungrounded_citations": 0,
-      "latency_ms": 7131,
+      "latency_ms": 6906,
       "error": null
     },
     {
@@ -1040,7 +1040,7 @@
       "cited_expected_document": true,
       "grounded_citations": 4,
       "ungrounded_citations": 0,
-      "latency_ms": 9927,
+      "latency_ms": 9845,
       "error": null
     },
     {
@@ -1059,7 +1059,7 @@
       "cited_expected_document": true,
       "grounded_citations": 3,
       "ungrounded_citations": 0,
-      "latency_ms": 8634,
+      "latency_ms": 10293,
       "error": null
     },
     {
@@ -1078,7 +1078,7 @@
       "cited_expected_document": true,
       "grounded_citations": 3,
       "ungrounded_citations": 0,
-      "latency_ms": 9791,
+      "latency_ms": 9769,
       "error": null
     },
     {
@@ -1097,7 +1097,7 @@
       "cited_expected_document": true,
       "grounded_citations": 3,
       "ungrounded_citations": 0,
-      "latency_ms": 8769,
+      "latency_ms": 10357,
       "error": null
     },
     {
@@ -1116,7 +1116,7 @@
       "cited_expected_document": true,
       "grounded_citations": 3,
       "ungrounded_citations": 0,
-      "latency_ms": 9590,
+      "latency_ms": 9160,
       "error": null
     },
     {
@@ -1133,9 +1133,9 @@
       "expected_document": "Account Reconciliation Policy",
       "retrieved_expected_document": true,
       "cited_expected_document": true,
-      "grounded_citations": 3,
+      "grounded_citations": 2,
       "ungrounded_citations": 0,
-      "latency_ms": 9775,
+      "latency_ms": 8228,
       "error": null
     },
     {
@@ -1154,7 +1154,7 @@
       "cited_expected_document": true,
       "grounded_citations": 2,
       "ungrounded_citations": 0,
-      "latency_ms": 9991,
+      "latency_ms": 9690,
       "error": null
     },
     {
@@ -1173,7 +1173,7 @@
       "cited_expected_document": true,
       "grounded_citations": 2,
       "ungrounded_citations": 0,
-      "latency_ms": 8594,
+      "latency_ms": 8763,
       "error": null
     },
     {
@@ -1192,7 +1192,7 @@
       "cited_expected_document": false,
       "grounded_citations": 2,
       "ungrounded_citations": 0,
-      "latency_ms": 8976,
+      "latency_ms": 8490,
       "error": null
     }
   ]
