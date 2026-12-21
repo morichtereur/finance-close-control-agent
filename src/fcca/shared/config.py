@@ -438,6 +438,12 @@ class Settings(BaseSettings):
     n_exceptions: int = Field(
         default=60, validation_alias=AliasChoices("FCCA_N_EXCEPTIONS", "n_exceptions"), gt=0
     )
+    n_harmless_exceptions: int = Field(
+        default=40,
+        validation_alias=AliasChoices("FCCA_N_HARMLESS_EXCEPTIONS", "n_harmless_exceptions"),
+        ge=0,
+        description="Harmless exceptions appended after the mixed set.",
+    )
 
     # ------------------------------------------------------------ cost estimation
     input_cost_per_mtok: float | None = Field(

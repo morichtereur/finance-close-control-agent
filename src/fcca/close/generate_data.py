@@ -4,7 +4,7 @@ Produces four artefacts from a fixed seed:
 
 ``data/raw/journal_entries.csv``      ~800 postings across three periods
 ``data/raw/reconciliations.csv``      balance-sheet reconciliation status per period
-``data/raw/close_exceptions.csv``     ~60 exceptions raised by close monitoring
+``data/raw/close_exceptions.csv``     60 mixed exceptions, then 40 harmless ones
 ``data/evaluation/labelled_exceptions.json``  expected outcome for every exception
 
 Everything is fictional. The point of generating rather than committing the data
@@ -16,6 +16,13 @@ risk rating, review requirement, remediation category and governing policy follo
 from the policy set in ``policies/``. The labels are therefore ground truth *by
 construction*, derived from the scenario definition and not from a human review
 of production data. That is a real limitation and it is stated in the README.
+
+**On the harmless cases.** The first 60 exceptions contain only 12 labelled as
+needing no review, and most of those pick up a second finding from the random
+population around them. That cannot measure needless escalation. The 40 that
+follow are hard negatives: the monitoring rule had a reason to fire, and the
+policy says why nothing is wrong. They are drawn from their own random stream and
+appended, so the first 60 stay byte-identical and earlier runs stay comparable.
 """
 
 from __future__ import annotations
@@ -595,7 +602,9 @@ SCENARIOS: tuple[Scenario, ...] = (
         _sc_threshold_breach_unapproved,
         "medium",
         True,
-        "route_to_reviewer",
+        # Journal Entry Policy 4.2: "must be escalated for review", and the second-level
+        # approver is the Financial Controller. Was "route_to_reviewer".
+        "escalate_to_financial_controller",
         "Journal Entry Policy",
         "Above approval threshold, below materiality, supported.",
     ),
@@ -615,7 +624,10 @@ SCENARIOS: tuple[Scenario, ...] = (
         _sc_duplicate_posting,
         "high",
         True,
-        "propose_correcting_entry",
+        # Materiality and Escalation Policy 3.1 escalates an uncleared suspected duplicate.
+        # Journal Entry Policy 5 wants a correcting entry only once the duplicate is
+        # confirmed. Was "propose_correcting_entry".
+        "escalate_to_financial_controller",
         "Journal Entry Policy",
         "Suspected duplicate must be cleared before sign-off.",
     ),
@@ -625,7 +637,10 @@ SCENARIOS: tuple[Scenario, ...] = (
         _sc_segregation_of_duties,
         "high",
         True,
-        "refer_to_internal_audit",
+        # Journal Entry Policy 2: "must be reported to the Financial Controller". Direct
+        # referral to Internal Audit is for suspected fraud (Account Reconciliation
+        # Policy 7). Was "refer_to_internal_audit".
+        "escalate_to_financial_controller",
         "Journal Entry Policy",
         "Preparer equals approver: control failure.",
     ),
@@ -720,6 +735,207 @@ SCENARIOS: tuple[Scenario, ...] = (
         "True negative: the monitoring rule fired but the entry is compliant.",
     ),
 )
+
+
+# ---------------------------------------------------------------------------
+# Harmless exceptions (hard negatives)
+# ---------------------------------------------------------------------------
+
+#: Routine P&L accounts, each with narratives that explain a normal posting to it.
+_ROUTINE_NARRATIVES: dict[str, tuple[str, ...]] = {
+    "500000": ("Cut-off accrual for raw material deliveries", "Freight invoice for inbound goods"),
+    "600000": ("Payroll accrual for overtime worked", "Monthly accrual for holiday pay"),
+    "620000": ("Monthly software subscription charge", "Accrual for IT support services received"),
+    "640000": ("Recharge of travel expenses to project", "Travel agency invoice for client visits"),
+    "700000": ("Monthly depreciation of office equipment", "Monthly amortisation of software"),
+    "810000": ("Monthly interest accrual on term loan", "Interest accrual on credit facility"),
+}
+
+
+def _supported(rng: random.Random, e: dict, low: float, high: float) -> None:
+    """A manual entry that meets every requirement: documented, approved, explained, on time."""
+    e["manual_posting"] = True
+    e["document_type"] = "SA"
+    e["amount"] = _amount_in_reporting_range(rng, e, low, high)
+    e["supporting_document"] = f"ACCR-{CLOSE_PERIOD}-{rng.randint(100, 999)}"
+    e["approved_by"] = _approver(rng, e)
+    e["description"] = rng.choice(_ROUTINE_NARRATIVES[e["account"]])
+    e["document_date"] = e["posting_date"]
+
+
+def _hn_supported_midsize(rng: random.Random, e: dict, s: Settings) -> Build:
+    _supported(rng, e, s.trivial_threshold * 1.6, s.journal_approval_threshold * 0.6)
+    return Build(e, "Manual posting during the close window.")
+
+
+def _hn_below_approval_threshold(rng: random.Random, e: dict, s: Settings) -> Build:
+    _supported(rng, e, s.journal_approval_threshold * 0.9, s.journal_approval_threshold * 0.99)
+    return Build(e, "Amount is close to the second-level approval threshold.")
+
+
+def _hn_within_posting_window(rng: random.Random, e: dict, s: Settings) -> Build:
+    _supported(rng, e, s.trivial_threshold * 1.2, s.journal_approval_threshold * 0.5)
+    lag = rng.randint(s.late_posting_days - 1, s.late_posting_days)
+    e["document_date"] = _shift(e["posting_date"], -lag)
+    return Build(e, "Manual posting made several days after the document date.")
+
+
+def _hn_out_of_hours_midsize(rng: random.Random, e: dict, s: Settings) -> Build:
+    _supported(rng, e, s.trivial_threshold * 1.2, s.journal_approval_threshold * 0.6)
+    e["posting_timestamp"] = _at_hour(e["posting_date"], rng.choice([5, 6, 21, 22]), rng)
+    return Build(e, "Manual posting created outside normal business hours.")
+
+
+def _hn_small_round_amount(rng: random.Random, e: dict, s: Settings) -> Build:
+    _supported(rng, e, s.trivial_threshold, s.journal_approval_threshold)
+    e["amount"] = float(rng.choice([10_000, 15_000, 20_000, 25_000]))
+    return Build(e, "Round-amount manual posting.")
+
+
+def _hn_recurring_charge(rng: random.Random, e: dict, s: Settings) -> Build:
+    _supported(rng, e, s.trivial_threshold * 1.2, s.journal_approval_threshold * 0.3)
+    earlier = dict(e)
+    earlier["journal_id"] = e["journal_id"] + "R"
+    earlier["posting_date"] = _shift(e["posting_date"], -7)
+    earlier["document_date"] = earlier["posting_date"]
+    earlier["posting_timestamp"] = _at_hour(earlier["posting_date"], 10, rng)
+    earlier["supporting_document"] = f"ACCR-{CLOSE_PERIOD}-{rng.randint(1000, 9999)}"
+    return Build(
+        e,
+        "Same amount posted to the same account a week earlier, under a different document.",
+        extra_entries=[earlier],
+    )
+
+
+def _hn_accrual_release(rng: random.Random, e: dict, s: Settings) -> Build:
+    _supported(rng, e, s.trivial_threshold * 1.2, s.journal_approval_threshold * 0.5)
+    e["amount"] = -e["amount"]
+    e["description"] = "Release of prior-month accrual after receipt of final invoice"
+    return Build(e, "Negative manual posting during the close window.")
+
+
+def _hn_interface_posting(rng: random.Random, e: dict, s: Settings) -> Build:
+    _supported(rng, e, s.trivial_threshold * 1.2, s.journal_approval_threshold * 0.8)
+    e["manual_posting"] = False
+    e["document_type"] = "KR"
+    e["supporting_document"] = f"INV-{rng.randint(100000, 999999)}"
+    return Build(e, "Vendor invoice selected by random sampling.")
+
+
+def _harmless(
+    key: str,
+    exception_type: str,
+    build: Callable[[random.Random, dict[str, Any], Settings], Build],
+    document: str,
+    notes: str,
+) -> Scenario:
+    return Scenario(key, exception_type, build, "low", False, "no_action", document, notes)
+
+
+HARMLESS_SCENARIOS: tuple[Scenario, ...] = (
+    _harmless(
+        "ok_supported_midsize",
+        "no_finding",
+        _hn_supported_midsize,
+        "Journal Entry Policy",
+        "Supported, approved and explained. 4.1: single-level approval is enough.",
+    ),
+    _harmless(
+        "ok_below_approval_threshold",
+        "threshold_breach",
+        _hn_below_approval_threshold,
+        "Journal Entry Policy",
+        "4.1: below EUR 50,000, with no second posting that day to suggest splitting.",
+    ),
+    _harmless(
+        "ok_within_posting_window",
+        "late_manual_posting",
+        _hn_within_posting_window,
+        "Manual Posting Control",
+        "4.1: late means more than five calendar days.",
+    ),
+    _harmless(
+        "ok_out_of_hours_midsize",
+        "out_of_hours_posting",
+        _hn_out_of_hours_midsize,
+        "Manual Posting Control",
+        "5.2: supported, within threshold, routine account. Requires no escalation.",
+    ),
+    _harmless(
+        "ok_small_round_amount",
+        "unusual_journal_entry",
+        _hn_small_round_amount,
+        "Journal Entry Policy",
+        "7: round amounts are unusual from EUR 100,000.",
+    ),
+    _harmless(
+        "ok_recurring_charge",
+        "duplicate_posting",
+        _hn_recurring_charge,
+        "Journal Entry Policy",
+        "5: a suspected duplicate needs the same document date. This one differs.",
+    ),
+    _harmless(
+        "ok_accrual_release",
+        "unusual_journal_entry",
+        _hn_accrual_release,
+        "Journal Entry Policy",
+        "Supported release with a clear narrative, below every threshold.",
+    ),
+    _harmless(
+        "ok_interface_posting",
+        "no_finding",
+        _hn_interface_posting,
+        "Journal Entry Policy",
+        "Ordinary vendor invoice. No control requirement is breached.",
+    ),
+)
+
+
+def _clean_base(
+    rng: random.Random, seq: int, entries: list[dict[str, Any]], settings: Settings
+) -> dict[str, Any]:
+    """A baseline entry on an account where nothing else is wrong.
+
+    Reuses an account and cost center the entity posted to in earlier periods, and
+    skips accounts near the variance trigger or with other postings that day.
+    Otherwise a second, unintended finding would make the "harmless" label wrong.
+    """
+    # The variance check fires on a movement above EUR 100,000. Harmless postings are
+    # below the approval threshold, so this range keeps the account under it.
+    low, high = -70_000.0, 95_000.0 - settings.journal_approval_threshold
+    for _ in range(20_000):
+        e = _baseline_entry(rng, seq, CLOSE_PERIOD, settings)
+        if USERS[e["user_id"]][0] == "system" or e["posting_date"].day < 14:
+            continue
+        same_account = [
+            x
+            for x in entries
+            if x["company_code"] == e["company_code"] and x["account"] == e["account"]
+        ]
+        totals = {
+            p: sum(
+                x["amount_reporting_ccy"] for x in same_account if str(x["posting_date"])[:7] == p
+            )
+            for p in PERIODS
+        }
+        prior = [totals[p] for p in PERIODS if p != CLOSE_PERIOD]
+        change = totals[CLOSE_PERIOD] - sum(prior) / len(prior)
+        if (
+            e["account"] in _ROUTINE_NARRATIVES
+            and any(
+                x["cost_center"] == e["cost_center"] and str(x["posting_date"])[:7] < CLOSE_PERIOD
+                for x in same_account
+            )
+            and low < change < high
+            and not any(
+                x["cost_center"] == e["cost_center"]
+                and abs((x["posting_date"] - e["posting_date"]).days) in (0, 7)
+                for x in same_account
+            )
+        ):
+            return e
+    raise ValueError("no clean account left; lower n_harmless_exceptions")
 
 
 # ---------------------------------------------------------------------------
@@ -947,10 +1163,20 @@ def generate(settings: Settings | None = None) -> dict[str, Path]:
     while len(plan) < settings.n_exceptions:
         plan.extend(SCENARIOS)
     plan = plan[: settings.n_exceptions]
+    n_mixed = len(plan)
+    plan += [
+        HARMLESS_SCENARIOS[i % len(HARMLESS_SCENARIOS)]
+        for i in range(settings.n_harmless_exceptions)
+    ]
 
     for i, scenario in enumerate(plan, start=1):
         seq += 1
-        base = _baseline_entry(rng, seq, CLOSE_PERIOD, settings)
+        if i == n_mixed + 1:
+            rng = random.Random(settings.random_seed + 1)
+        if i > n_mixed:
+            base = _clean_base(rng, seq, entries, settings)
+        else:
+            base = _baseline_entry(rng, seq, CLOSE_PERIOD, settings)
         base["journal_id"] = f"JE-{CLOSE_PERIOD.replace('-', '')}-X{i:04d}"
         if USERS[base["user_id"]][0] == "system":
             # Scenarios below may turn this posting into a manual entry, and a

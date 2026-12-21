@@ -73,6 +73,7 @@ chunk_overlap: 120          # [FCCA_CHUNK_OVERLAP]
 random_seed: 20260816       # [FCCA_RANDOM_SEED]
 n_journal_entries: 800      # [FCCA_N_JOURNAL_ENTRIES]
 n_exceptions: 60            # [FCCA_N_EXCEPTIONS]
+n_harmless_exceptions: 40   # [FCCA_N_HARMLESS_EXCEPTIONS]
 
 # ---------------------------------------------------------------------------
 # Inference

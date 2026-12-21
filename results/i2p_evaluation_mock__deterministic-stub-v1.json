@@ -200,6 +200,7 @@
     "cost_center_missing": 16,
     "bank_details_mismatch": 12
   },
+  "extraction_gated": 0,
   "model_calls": 114,
   "invoices_with_findings": 114,
   "ungrounded_citation_invoices": 0,

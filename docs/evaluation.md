@@ -80,8 +80,41 @@ figure should not be read as a capability.
 | bedrock | claude-sonnet-4-5 (eu) | 60 | 0.87 | 0.86 | 1.00 | 0.97 | 1.00 | 8.7 s | $0.016 |
 | vertex | *(configurable)* | not_run | not_run | not_run | not_run | not_run | not_run | not_run | not_run |
 
-Not in the table above: the recommended *action category* matched the label in 0.62 (Haiku) and 0.63 (Sonnet) of cases.
-That is the weakest result here, and the reason the action is a proposal to a named person.
+### Three labels were wrong
+
+The recommended *action category* matched the label in 0.62 (Haiku) and 0.63 (Sonnet) of cases. The errors were not
+spread out: in five scenarios both models gave the same "wrong" answer in all three cases. Checked against the policy
+text, three of those labels were the mistake:
+
+| scenario | label was | now | policy |
+|---|---|---|---|
+| `duplicate_posting` | `propose_correcting_entry` | `escalate_to_financial_controller` | Materiality and Escalation 3.1: an uncleared suspected duplicate is escalated. A correcting entry is for confirmed ones (Journal Entry 5). |
+| `segregation_of_duties` | `refer_to_internal_audit` | `escalate_to_financial_controller` | Journal Entry 2: reported to the Financial Controller. Direct referral to Internal Audit is for suspected fraud. |
+| `threshold_breach_unapproved` | `route_to_reviewer` | `escalate_to_financial_controller` | Journal Entry 4.2: must be escalated for review. |
+
+Under the corrected labels the same recorded answers score **0.77** (Haiku) and **0.78** (Sonnet). The files in
+`results/` are unchanged; `python -m fcca.close.evaluation.rescore results/eval_*.json` reproduces both figures.
+
+Correcting labels after seeing the answers is how a benchmark gets flattered, so a label changed only where the policy
+states the action outright. `material_variance` stays as it was, although the policy supports the models' answer as well
+as the label. `period_integrity` stays too: it needs a stated reason for the late recognition, and both models routed
+it to the preparer without asking for one.
+
+### Nine of the twelve harmless cases were not clean
+
+Of the first 60 exceptions, 12 are labelled as needing no review. The control checks show that 9 of them carry a second
+finding the scenario did not intend, picked up from the random population around them: a reconciliation still open
+(CHK-14), an account movement above the variance trigger (CHK-17), a document date in the previous period (CHK-10). A
+model that escalates such a case is not simply wrong, so "escalated without need" overstates the problem. On the one
+supported out-of-hours posting with nothing else attached, both models correctly recommended no action.
+
+Those labels are left alone and the figure is reported with this caveat, because repairing 12 cases would still leave
+too few. Instead, 40 clean ones follow in the dataset: amounts just under the approval threshold, postings on the last
+permitted day, a recurring charge that resembles a duplicate. Each cites the policy section that clears it, and a test
+asserts that no control check fires except the one the case is about. The first 60 are unchanged, so earlier runs stay
+comparable.
+
+**These 40 have been run on the mock only.** The live figures above cover the first 60.
 
 **Neither model missed an escalation** — recall 1.00 on both, `fn = 0`. Not because both models were right, but
 because the deterministic gate forces review on a mandatory trigger and never consults the model about it.

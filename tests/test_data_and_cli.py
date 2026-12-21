@@ -9,7 +9,7 @@ from pathlib import Path
 from fcca.cli import main as cli_main
 from fcca.close.analytics import CloseAnalytics
 from fcca.close.evaluation.benchmark import load_labels
-from fcca.close.generate_data import SCENARIOS, generate
+from fcca.close.generate_data import HARMLESS_SCENARIOS, SCENARIOS, generate
 from fcca.close.retrieval.retriever import PolicyRetrievalService
 from fcca.close.workflow.tools import build_control_tools, tool_catalogue
 from fcca.shared.config import Settings
@@ -47,7 +47,7 @@ def test_a_different_seed_produces_different_data(settings: Settings, tmp_path: 
 def test_every_scenario_is_represented_in_the_labelled_set(settings: Settings) -> None:
     labels = load_labels(settings)
     scenarios = {label.scenario for label in labels.values()}
-    assert scenarios == {scenario.key for scenario in SCENARIOS}
+    assert scenarios == {scenario.key for scenario in (*SCENARIOS, *HARMLESS_SCENARIOS)}
 
 
 def test_labels_cover_all_three_risk_levels_and_both_dispositions(settings: Settings) -> None:
@@ -60,7 +60,7 @@ def test_dataset_shape(settings: Settings) -> None:
     with CloseAnalytics(settings) as analytics:
         summary = analytics.dataset_summary()
     assert summary["entities"] == 5
-    assert summary["close_exceptions"] == settings.n_exceptions
+    assert summary["close_exceptions"] == settings.n_exceptions + settings.n_harmless_exceptions
     assert summary["journal_entries"] >= settings.n_journal_entries
 
 

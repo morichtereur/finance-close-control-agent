@@ -129,10 +129,8 @@ def decide(case: dict[str, Any]) -> dict[str, Any]:
 
 def _action_for(risk: str, fired: set[str], exception_type: str) -> str:
     if risk == "high":
-        if "CHK-07" in fired:
-            return "propose_correcting_entry"
-        if "CHK-03" in fired:
-            return "refer_to_internal_audit"
+        if fired & {"CHK-03", "CHK-07"}:
+            return "escalate_to_financial_controller"
         if exception_type == "material_variance":
             return "request_justification"
         return "escalate_to_financial_controller"
@@ -142,7 +140,7 @@ def _action_for(risk: str, fired: set[str], exception_type: str) -> str:
         if fired & {"CHK-04", "CHK-10"}:
             return "request_justification"
         if "CHK-02" in fired:
-            return "route_to_reviewer"
+            return "escalate_to_financial_controller"
         if fired & {"CHK-14", "CHK-15"}:
             return "route_to_preparer"
         return "route_to_preparer"

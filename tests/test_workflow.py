@@ -50,7 +50,7 @@ def test_duplicate_case_is_detected_across_the_population(settings: Settings) ->
         result = agent.run(_scenario_case(settings, "duplicate_posting"))
     duplicate = next(s for s in result.signals if s.check_id == "CHK-07")
     assert duplicate.triggered
-    assert result.decision.action_category == "propose_correcting_entry"
+    assert result.decision.action_category == "escalate_to_financial_controller"
 
 
 def test_every_decision_carries_grounded_evidence(settings: Settings) -> None:

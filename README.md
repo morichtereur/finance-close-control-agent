@@ -19,10 +19,12 @@ Live runs on AWS Bedrock (eu-central-1), on synthetic data. Raw output is in [`r
 | Missed escalations | **0 of 48** | **0 of 48** |
 | Escalated without need | 11 of 12 | 8 of 12 |
 | Risk rated correctly | 70% | 87% |
-| Action category correct | 62% | 63% |
+| Action category correct* | 77% | 78% |
 | Citations correct | 98% | 97% |
 | Median latency | 4.9 s | 8.6 s |
 | Cost per case | $0.005 | $0.016 |
+
+<sub>*62% and 63% as first scored. Three of the 20 scenario labels contradicted the policy the model was given, so they were corrected and the same answers rescored. [Which labels, and why](docs/evaluation.md#three-labels-were-wrong)</sub>
 
 **Invoice-to-pay**, 334 invoices, Sonnet 4.5:
 
@@ -33,7 +35,7 @@ Live runs on AWS Bedrock (eu-central-1), on synthetic data. Raw output is in [`r
 | Invoices that needed a model call | 114 |
 | Invoices where the model cited a field it was never given | 15, all removed by code before use |
 
-**What this shows.** Safety does not depend on the model: both models miss nothing, because a deterministic gate forces the review. A better model buys better judgement, and here that costs three times as much per case. The price is over-escalation, and the recommended action is right less than two times in three, so it stays a proposal to a person.
+**What this shows.** Safety does not depend on the model: both models miss nothing, because a deterministic gate forces the review. A better model buys better judgement, and here that costs three times as much per case. The recommended action is still wrong about one time in five, so it stays a proposal to a person.
 
 ## How it works
 
@@ -85,7 +87,7 @@ CI runs lint, types, tests and both evaluations on the stub. The invoice evaluat
 ## Limits
 
 - **Synthetic data.** The labels come from the scenarios that generated it, so the results show that the pipeline works, not how it would score on a real ledger.
-- **Few harmless cases.** Only 12 of the 60 close exceptions need no escalation, too few to measure over-escalation well.
+- **Over-escalation is not measured well yet.** It rests on 12 cases labelled harmless, and 9 of them turned out to carry a second finding by accident, so some of that caution was justified. The dataset now has 40 clean ones, built to look suspicious. They have not been run on a live model yet.
 - **No OCR and no ERP connection.** Both are ports with simulators behind them. Nothing here can post a payment.
 - **Vertex has not been run.**
 - **Not production-ready.** Authentication, monitoring and retention are missing. [What would have to change](docs/architecture.md#10-what-would-have-to-change-before-production)
