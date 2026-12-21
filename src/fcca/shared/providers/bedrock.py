@@ -11,9 +11,9 @@ the standard AWS credential chain — environment variables, a shared credential
 file, an SSO profile, or an instance/task role. Nothing here can leak a key into
 the audit log, because nothing here ever holds one.
 
-**Status:** implemented and importable, but not executed against a live Bedrock
-endpoint in this repository. Benchmark rows for Bedrock are marked ``not_run``
-until someone runs them with their own account.
+**Status:** run live in eu-central-1. The close module was evaluated on Claude
+Haiku 4.5 and Sonnet 4.5, the invoice module on Sonnet 4.5. The output of those
+runs is committed under ``results/``.
 """
 
 from __future__ import annotations
