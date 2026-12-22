@@ -20,7 +20,7 @@ So the system is split along that line:
 | What it does | measures, thresholds, compares, aggregates | interprets, classifies, recommends, explains |
 | Implemented with | Python + DuckDB | a chat model behind an abstraction |
 | Reproducible | yes, exactly | no |
-| Can it clear an item? | it can *force* review | never |
+| Can it clear an item? | it can *force* review | only where no rule asks for a person |
 | Failure mode | wrong threshold — visible, testable | plausible wrong reasoning — invisible |
 
 The model never computes a number that matters. It never sees an amount without the control context a reviewer would
@@ -154,7 +154,8 @@ in order of how much they actually help:
 1. *Blast radius.* The output vocabulary is closed and the system has no write capability. The worst a successful
    injection achieves is a wrong recommendation on one case — which then meets the gate.
 2. *The gate is not model-controlled.* An injected instruction cannot clear an item that a deterministic trigger
-   flagged, because the gate never reads model output for that decision.
+   flagged, because the gate never reads model output for that decision. `python -m fcca.worst_case` runs every case
+   past a model that approves everything, which is the most an injection could achieve.
 3. *Instruction.* The system prompt states that passages and descriptions are reference data and that instructions
    inside them must be ignored. Listed last on purpose: it is the weakest of the three, and a design that relied on
    it would be a bad design.
@@ -190,12 +191,16 @@ Auto-recommendation requires **all** of:
 
 ```
 no deterministic mandatory-escalation trigger
+AND no finding that asks for something only a person can supply
 AND risk_level != "high"
 AND confidence >= FCCA_AUTO_APPROVE_MIN_CONFIDENCE
 AND grounded_citations >= FCCA_AUTO_APPROVE_MIN_EVIDENCE
 AND no ungrounded citations
 AND action_category not in {escalate_to_financial_controller, propose_correcting_entry, refer_to_internal_audit}
 ```
+
+The second line was added after a [worst-case test](evaluation.md#the-gate-had-a-gap) showed that 12 of 48 cases
+reached a person only because the model asked for it.
 
 Anything else produces `human_review` with the reasons recorded. Two properties worth stating explicitly:
 
@@ -259,7 +264,7 @@ Not a roadmap. An honest list of what is missing, roughly in the order it would 
 
 ## 11. Testing strategy
 
-107 tests, all on the mock provider, no network access, sub-second. Organised by the question each answers:
+294 tests, all on the mock provider, no network access. Organised by the question each answers:
 
 | File | Question |
 |---|---|
@@ -267,6 +272,7 @@ Not a roadmap. An honest list of what is missing, roughly in the order it would 
 | `test_retrieval.py` | Does the governing section come back, with a usable citation, deterministically? |
 | `test_providers.py` | Can providers be described and substituted without credentials, and do failures stay typed? |
 | `test_structured_output.py` | Do valid objects parse, and do invalid ones fail rather than degrade? |
+| `test_worst_case.py` | What is still caught when the model approves everything? |
 | `test_grounding_and_gate.py` | Are invented citations stripped, and can a confident model override a control? |
 | `test_workflow.py` | Does the whole pipeline behave, and behave identically on a different provider? |
 | `test_audit.py` | Is the record complete, reconstructable and free of anything secret-shaped? |

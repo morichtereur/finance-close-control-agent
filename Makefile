@@ -23,6 +23,7 @@ demo:
 eval:
 	$(PY) -m fcca.close.evaluate --provider mock
 	$(PY) -m fcca.i2p.evaluate --provider mock
+	$(PY) -m fcca.worst_case
 
 test:
 	$(PY) -m pytest

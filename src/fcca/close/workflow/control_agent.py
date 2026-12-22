@@ -28,6 +28,7 @@ from langchain_core.runnables import Runnable, RunnableLambda
 
 from fcca.close.analytics import CloseAnalytics
 from fcca.close.controls.engine import run_controls, to_close_exception, to_journal_entry
+from fcca.close.controls.materiality import amount_in_reporting_currency
 from fcca.close.models import (
     CaseFailure,
     CaseResult,
@@ -282,7 +283,13 @@ class ControlAgent:
             detail=grounding.model_dump(mode="json"),
         )
 
-        gate = apply_gate(decision, grounding, state["signals"], self.settings)
+        gate = apply_gate(
+            decision,
+            grounding,
+            state["signals"],
+            self.settings,
+            amount=amount_in_reporting_currency(state["entry"]),
+        )
         self.trace.step(
             case_id=state["exception"].exception_id,
             step_name="review_gate",

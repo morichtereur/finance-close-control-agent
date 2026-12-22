@@ -44,6 +44,18 @@ def test_close_table_matches_the_recorded_run(column: int, run: str) -> None:
         assert row(label)[column] == expected, label
 
 
+def test_worst_case_table_matches_the_recorded_run() -> None:
+    r = load("worst_case")
+    for label, part in (
+        ("Month-end close", r["close"]),
+        ("Month-end close, 20 newly generated datasets", r["close_other_seeds"]),
+        ("Invoice-to-pay", r["invoice_to_pay"]),
+    ):
+        assert row(label) == [str(part["need_a_person"]), str(part["missed"])]
+    assert r["close_other_seeds"]["datasets"] == 20
+    assert f"missed {r['close']['missed_without_person_rule']} of the 48" in README
+
+
 def test_invoice_table_matches_the_recorded_run() -> None:
     r = load(f"i2p_evaluation_{SONNET}")
     cleared = f"{r['touchless_rate']:.0%} ({r['tier_counts']['auto_clear']})"

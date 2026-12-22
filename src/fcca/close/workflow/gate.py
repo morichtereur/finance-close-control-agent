@@ -7,6 +7,7 @@ escalation, and no confidence value can override that.
 Auto-recommendation is permitted only when *all* of the following hold:
 
 * no deterministic mandatory-escalation trigger fired;
+* no finding asks for something only a person can supply;
 * the risk rating is not ``high``;
 * confidence is at or above the configured threshold;
 * enough grounded policy evidence exists;
@@ -21,7 +22,7 @@ an ERP.
 
 from __future__ import annotations
 
-from fcca.close.controls.engine import mandatory_escalation_triggers
+from fcca.close.controls.engine import mandatory_escalation_triggers, person_required_triggers
 from fcca.close.models import ControlDecision, ControlSignal, GateOutcome, GroundingReport
 from fcca.shared.config import Settings, get_settings
 
@@ -40,8 +41,13 @@ def apply_gate(
     grounding: GroundingReport,
     signals: list[ControlSignal],
     settings: Settings | None = None,
+    amount: float | None = None,
 ) -> GateOutcome:
-    """Decide whether this case may proceed as an automatic recommendation."""
+    """Decide whether this case may proceed as an automatic recommendation.
+
+    ``amount`` is the absolute entry amount in reporting currency. Unknown counts
+    as not trivial, so leaving it out can only add review.
+    """
     settings = settings or get_settings()
     reasons: list[str] = []
 
@@ -51,6 +57,11 @@ def apply_gate(
             "Deterministic mandatory escalation trigger(s): "
             + "; ".join(t.split(":")[0] for t in triggers)
         )
+
+    reasons.extend(
+        f"Needs a person: {t}"
+        for t in person_required_triggers(signals, amount, settings.trivial_threshold)
+    )
 
     if decision.risk_level == "high":
         reasons.append("Risk rated high; policy reserves high-rated items for human review.")

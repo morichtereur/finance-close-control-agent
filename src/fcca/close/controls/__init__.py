@@ -8,6 +8,7 @@ against which threshold — independently of anything the model later said.
 
 from fcca.close.controls.engine import (
     mandatory_escalation_triggers,
+    person_required_triggers,
     run_controls,
     to_journal_entry,
 )
@@ -22,6 +23,7 @@ __all__ = [
     "check_materiality",
     "mandatory_escalation_triggers",
     "materiality_band",
+    "person_required_triggers",
     "run_controls",
     "to_journal_entry",
 ]

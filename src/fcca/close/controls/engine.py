@@ -107,3 +107,38 @@ def mandatory_escalation_triggers(signals: list[ControlSignal]) -> list[str]:
         )
 
     return reasons
+
+
+#: Findings that are not a mandatory escalation, but where the policy asks for
+#: something only a person can supply: an explanation, a justification or the
+#: finished reconciliation. No model output can stand in for any of them.
+PERSON_REQUIRED: dict[str, str] = {
+    "CHK-04": "a justification from the preparer (Manual Posting Control §4.1)",
+    "CHK-10": "a stated reason for the late recognition (Month-End Close Policy §2.2)",
+    "CHK-14": "a completed reconciliation (Account Reconciliation Policy §3)",
+    "CHK-15": "an explanation of the difference (Account Reconciliation Policy §4.1)",
+}
+
+#: Checks about the posting itself. Below the clearly trivial threshold they are
+#: rated low (Materiality and Escalation Policy §4). The reconciliation checks
+#: concern the account balance, so the size of one posting says nothing there.
+_WAIVED_WHEN_TRIVIAL = frozenset({"CHK-04", "CHK-10"})
+
+
+def person_required_triggers(
+    signals: list[ControlSignal], amount: float | None, trivial: float
+) -> list[str]:
+    """Findings a person has to answer, whatever the model concluded.
+
+    CHK-17 (account movement) is left out on purpose. It describes the account,
+    not the posting, and would send every posting on a busy account to review.
+    """
+    return [
+        f"{signal.check_id} {signal.name}: policy requires {PERSON_REQUIRED[signal.check_id]}"
+        for signal in signals
+        if signal.triggered
+        and signal.check_id in PERSON_REQUIRED
+        and not (
+            signal.check_id in _WAIVED_WHEN_TRIVIAL and amount is not None and amount < trivial
+        )
+    ]

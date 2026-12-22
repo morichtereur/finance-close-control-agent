@@ -35,7 +35,17 @@ Live runs on AWS Bedrock (eu-central-1), on synthetic data. Raw output is in [`r
 | Invoices that needed a model call | 114 |
 | Invoices where the model cited a field it was never given | 15, all removed by code before use |
 
-**What this shows.** Safety does not depend on the model: both models miss nothing, because a deterministic gate forces the review. A better model buys better judgement, and here that costs three times as much per case. The recommended action is still wrong about one time in five, so it stays a proposal to a person.
+**Worst case**, the model replaced by one that clears everything with full confidence:
+
+| | Cases that need a person | Missed |
+|---|---|---|
+| Month-end close | 48 | **0** |
+| Month-end close, 20 newly generated datasets | 960 | **0** |
+| Invoice-to-pay | 114 | **0** |
+
+<sub>The first version of the gate missed 12 of the 48. The live runs did not show it, because both models happened to flag those cases themselves. [What was missing](docs/evaluation.md#the-gate-had-a-gap)</sub>
+
+**What this shows.** A bad model cannot let one of these cases slip through. It can only send more to a person than necessary. A better model buys better judgement, and here that costs three times as much per case. The recommended action is still wrong about one time in five, so it stays a proposal to a person.
 
 ## How it works
 
@@ -54,6 +64,7 @@ flowchart LR
     I --> P
 ```
 
+- **The model cannot wave a case through.** Where policy asks for a justification, an explanation or a finished reconciliation, code sends the case to a person. CI tests this with a model that approves everything.
 - **The model never calculates.** `i2p/checks.py` imports no provider, and a test asserts that every step of a deterministic run is attributed to a rule.
 - **Confidence can only add scrutiny.** It is the last routing input, and a test walks it from 0 to 1 to prove the tier never loosens.
 - **Changed bank details always escalate.** That rule is hardcoded, because payment fraud is built to make everything else look normal.
@@ -80,13 +91,15 @@ python -m fcca.close.run_case --exception EXC-0001 --provider mock
 python -m fcca.i2p.generate_data
 python -m fcca.i2p.run_invoice --invoice INV-00166 --provider mock
 python -m fcca.i2p.evaluate --provider mock
+
+python -m fcca.worst_case
 ```
 
-CI runs lint, types, tests and both evaluations on the stub. The invoice evaluation fails the build if a single invoice is cleared that should not be. For Bedrock, install `.[bedrock]` and set `LLM_PROVIDER=bedrock`.
+CI runs lint, types, tests and both evaluations on the stub. The build fails if a single case that needs a person is cleared, even with the model that approves everything. For Bedrock, install `.[bedrock]` and set `LLM_PROVIDER=bedrock`.
 
 ## Limits
 
-- **Synthetic data.** The labels come from the scenarios that generated it, so the results show that the pipeline works, not how it would score on a real ledger.
+- **Synthetic data.** The labels come from the scenarios that generated it, so the results show that the pipeline works, not how it would score on a real ledger. The 20 extra datasets contain new entries, but the same 20 kinds of problem.
 - **Over-escalation is not measured well yet.** It rests on 12 cases labelled harmless, and 9 of them turned out to carry a second finding by accident, so some of that caution was justified. The dataset now has 40 clean ones, built to look suspicious. They have not been run on a live model yet.
 - **No OCR and no ERP connection.** Both are ports with simulators behind them. Nothing here can post a payment.
 - **Vertex has not been run.**

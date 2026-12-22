@@ -59,7 +59,7 @@ class MockChatModel(BaseChatModel):
         run_manager: CallbackManagerForLLMRun | None = None,
         **kwargs: Any,
     ) -> ChatResult:
-        case = _extract_case(messages)
+        case = extract_case(messages)
         # One stub serves both modules. Dispatch on the case shape rather than on
         # a flag passed in, so the mock cannot be pointed at the wrong rubric by
         # a caller that forgot to set something.
@@ -68,7 +68,7 @@ class MockChatModel(BaseChatModel):
         return ChatResult(generations=[ChatGeneration(message=message)])
 
 
-def _extract_case(messages: Sequence[BaseMessage]) -> dict[str, Any]:
+def extract_case(messages: Sequence[BaseMessage]) -> dict[str, Any]:
     """Pull the structured case block out of the rendered prompt."""
     for message in reversed(messages):
         content = message.content if isinstance(message.content, str) else str(message.content)

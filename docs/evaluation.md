@@ -116,10 +116,49 @@ comparable.
 
 **These 40 have been run on the mock only.** The live figures above cover the first 60.
 
-**Neither model missed an escalation** — recall 1.00 on both, `fn = 0`. Not because both models were right, but
-because the deterministic gate forces review on a mandatory trigger and never consults the model about it.
-Judgement degrades with model capability and only judgement does: Haiku rates risk correctly on 70% of cases
-against Sonnet's 87%, while structured-output validity, citation grounding and escalation recall are identical,
+### The gate had a gap
+
+**Neither model missed an escalation**: recall is 1.00 on both, `fn = 0`. This page used to say that was because the
+gate forces the review and never asks the model. For 12 of the 48 cases that was wrong.
+
+`python -m fcca.worst_case` replaces the model with one that clears everything: no finding, low risk, no action,
+confidence 1.0, one valid citation. With that model the first version of the gate let 12 cases through:
+
+| scenario | cases | what fired |
+|---|---|---|
+| `late_manual_posting` | 3 | late posting, rated a warning |
+| `period_integrity` | 3 | document date in an earlier period, rated a warning |
+| `reconciliation_mismatch_minor` | 3 | unexplained difference below materiality, rated a warning |
+| `incomplete_reconciliation` | 3 | reconciliation still open, rated a warning |
+
+The gate only forced a review on critical findings. For these four, both live models asked for a person on their own,
+so the recorded runs looked perfect and hid the gap.
+
+The policies already had the answer. Each of these findings requires something only a person can supply: a
+justification for the delay (Manual Posting Control 4.1), a reason for the late recognition (Month-End Close Policy
+2.2), a finished reconciliation (Account Reconciliation Policy 3) or an explanation of the difference (4.1). The gate
+now forces a review on all four. The first two are waived below the clearly trivial threshold of EUR 5,000.
+
+| | cases that need a person | missed before | missed now |
+|---|---|---|---|
+| Close, shipped dataset | 48 | 12 | **0** |
+| Close, 20 datasets from other seeds | 960 | 240 | **0** |
+| Invoice-to-pay | 114 | 0 | **0** |
+
+The other seeds are there because the rule was written after seeing which cases failed. They produce new entries,
+amounts and accounts, but from the same 20 scenarios, so they do not show how the gate handles a kind of problem
+nobody thought of.
+
+The price is 3 of the 52 harmless cases that now go to a person whatever the model says. All three sit on an account
+whose reconciliation is still open. Applied to the recorded live runs, the new rule changes no figure, because both
+models had already escalated them.
+
+One finding is left to the model on purpose: a large movement in the account balance (CHK-17). It describes the
+account rather than the posting and would send every posting on a busy account to review.
+
+### What does depend on the model
+
+Judgement. Haiku rates risk correctly on 70% of cases against Sonnet's 87%, while structured-output validity, citation grounding and escalation recall are identical,
 because those are code.
 
 Sonnet was run twice at temperature 0 and **one case of sixty changed** — escalation precision moved 0.873 to
@@ -134,13 +173,14 @@ ruff check . && ruff format --check .
 mypy
 ```
 
-Two are required rather than merely present:
+Three are required rather than merely present:
 
 - `tests/test_i2p_pricing.py::TestTheCaseThisModuleExistsFor::test_cascading_discounts_plus_surcharge_is_not_a_variance`
   — a purchase order at 38.50 per 100 pieces less 5%, 3% and 2% plus 0.04 per piece, against an invoice for the
   identical money printed as 0.3876819 per piece. The naive comparison reports a 99% variance; normalised, the
   residual is zero and no exception is raised.
 - `tests/test_i2p_evaluation.py::TestTheSafetyProperty::test_false_auto_post_count_is_zero`.
+- `tests/test_worst_case.py`: nothing that needs a person is cleared by a model that approves everything.
 
 Coverage also spans the order of operations that does not commute (a surcharge added before the discount cascade
 would be discounted by it), the tolerance rule in both directions, provider substitution, trace append-only

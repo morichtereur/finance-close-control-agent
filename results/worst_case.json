@@ -1,0 +1,24 @@
+{
+  "model": "always-clears",
+  "close": {
+    "seed": 20260816,
+    "need_a_person": 48,
+    "missed": 0,
+    "missed_ids": [],
+    "missed_without_person_rule": 12,
+    "harmless": 52,
+    "harmless_reviewed": 3
+  },
+  "close_other_seeds": {
+    "datasets": 20,
+    "need_a_person": 960,
+    "missed": 0,
+    "missed_without_person_rule": 240,
+    "missed_ids": {}
+  },
+  "invoice_to_pay": {
+    "invoices": 334,
+    "need_a_person": 114,
+    "missed": 0
+  }
+}
