@@ -27,9 +27,9 @@ const mono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Invoice exception queue",
+  title: "Finance control agent",
   description:
-    "Review interface for the invoice-to-pay exception queue. Synthetic data; posting is simulated.",
+    "Invoice queue and month-end close exceptions, checked by rules and explained by a model. Synthetic data; posting is simulated.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -42,10 +42,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <header className="masthead">
           <Link className="mark" href="/">
             <span className="mark-rule" aria-hidden="true" />
-            Invoice exception queue
+            Finance control agent
           </Link>
           <nav>
-            <Link href="/">Queue</Link>
+            <Link href="/">Invoices</Link>
+            <Link href="/close/">Month-end close</Link>
             <Link href="/evaluation/">Evaluation</Link>
           </nav>
           {/*

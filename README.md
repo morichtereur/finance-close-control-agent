@@ -8,6 +8,8 @@
 
 334 synthetic invoices, no login. Open `INV-00166` for a €46,812 overcharge that looks like a 1.09% rounding difference.
 
+[Month-end close](https://morichtereur.github.io/finance-close-control-agent/close/): swap the model for one that approves everything and see what the rules still catch.
+
 ## Results
 
 Live runs on AWS Bedrock (eu-central-1), on synthetic data. Raw output is in [`results/`](results).

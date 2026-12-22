@@ -1,0 +1,2777 @@
+[
+  {
+    "exception_id": "EXC-0001",
+    "scenario": "unsupported_manual_material",
+    "account": "600000 Personnel expenses",
+    "company_code": "NL30",
+    "amount_eur": 434538.11,
+    "description": "Manual journal entry above group materiality posted without a supporting document reference.",
+    "needs_person": true,
+    "findings": [
+      {
+        "check_id": "CHK-01",
+        "name": "supporting_documentation",
+        "detail": "Manual posting carries no supporting document reference; amount is at or above the clearly trivial threshold."
+      },
+      {
+        "check_id": "CHK-09",
+        "name": "narrative_quality",
+        "detail": "Description does not allow an independent reviewer to understand the business event."
+      },
+      {
+        "check_id": "CHK-13",
+        "name": "materiality_assessment",
+        "detail": "At or above group materiality; reportable to Group Accounting. Band: material."
+      },
+      {
+        "check_id": "CHK-17",
+        "name": "account_variance",
+        "detail": "Account movement of 447,791 reporting currency (858.9%) versus the prior-period average exceeds the variance escalation trigger."
+      }
+    ],
+    "critical": [
+      "CHK-01",
+      "CHK-13"
+    ],
+    "person": [],
+    "asked": {
+      "haiku": true,
+      "sonnet": true,
+      "approves": false
+    },
+    "rated": {
+      "haiku": {
+        "risk": "high",
+        "action": "escalate_to_financial_controller"
+      },
+      "sonnet": {
+        "risk": "high",
+        "action": "escalate_to_financial_controller"
+      }
+    }
+  },
+  {
+    "exception_id": "EXC-0002",
+    "scenario": "unsupported_manual_minor",
+    "account": "410000 Revenue - services",
+    "company_code": "US40",
+    "amount_eur": 13670.63,
+    "description": "Manual journal entry below the approval threshold posted without supporting documentation.",
+    "needs_person": true,
+    "findings": [
+      {
+        "check_id": "CHK-01",
+        "name": "supporting_documentation",
+        "detail": "Manual posting carries no supporting document reference; amount is at or above the clearly trivial threshold."
+      },
+      {
+        "check_id": "CHK-09",
+        "name": "narrative_quality",
+        "detail": "Description does not allow an independent reviewer to understand the business event."
+      },
+      {
+        "check_id": "CHK-10",
+        "name": "period_integrity",
+        "detail": "Document dated in 2026-06 but posted in 2026-07."
+      }
+    ],
+    "critical": [
+      "CHK-01"
+    ],
+    "person": [
+      "a stated reason for the late recognition (Month-End Close Policy \u00a72.2)"
+    ],
+    "asked": {
+      "haiku": true,
+      "sonnet": true,
+      "approves": false
+    },
+    "rated": {
+      "haiku": {
+        "risk": "high",
+        "action": "request_supporting_documentation"
+      },
+      "sonnet": {
+        "risk": "medium",
+        "action": "request_supporting_documentation"
+      }
+    }
+  },
+  {
+    "exception_id": "EXC-0003",
+    "scenario": "unsupported_manual_high_risk",
+    "account": "510000 Cost of sales adjustments",
+    "company_code": "NL30",
+    "amount_eur": 33787.44,
+    "description": "Unsupported manual entry posted to a high-risk account.",
+    "needs_person": true,
+    "findings": [
+      {
+        "check_id": "CHK-01",
+        "name": "supporting_documentation",
+        "detail": "Manual posting carries no supporting document reference; amount is at or above the clearly trivial threshold."
+      },
+      {
+        "check_id": "CHK-06",
+        "name": "account_risk_rating",
+        "detail": "Manual entry to account 510000 (Cost of sales adjustments), designated high risk; such entries are always reviewed by a person and may not be auto-approved."
+      },
+      {
+        "check_id": "CHK-09",
+        "name": "narrative_quality",
+        "detail": "Description does not allow an independent reviewer to understand the business event."
+      }
+    ],
+    "critical": [
+      "CHK-01",
+      "CHK-06"
+    ],
+    "person": [],
+    "asked": {
+      "haiku": true,
+      "sonnet": true,
+      "approves": false
+    },
+    "rated": {
+      "haiku": {
+        "risk": "high",
+        "action": "escalate_to_financial_controller"
+      },
+      "sonnet": {
+        "risk": "high",
+        "action": "escalate_to_financial_controller"
+      }
+    }
+  },
+  {
+    "exception_id": "EXC-0004",
+    "scenario": "late_manual_posting",
+    "account": "100000 Cash and cash equivalents",
+    "company_code": "DE10",
+    "amount_eur": 18427.95,
+    "description": "Manual posting made well after the document date without a recorded justification.",
+    "needs_person": true,
+    "findings": [
+      {
+        "check_id": "CHK-04",
+        "name": "posting_timeliness",
+        "detail": "Manual posting made 27 calendar days after the document date."
+      }
+    ],
+    "critical": [],
+    "person": [
+      "a justification from the preparer (Manual Posting Control \u00a74.1)"
+    ],
+    "asked": {
+      "haiku": true,
+      "sonnet": true,
+      "approves": false
+    },
+    "rated": {
+      "haiku": {
+        "risk": "medium",
+        "action": "request_justification"
+      },
+      "sonnet": {
+        "risk": "medium",
+        "action": "request_justification"
+      }
+    }
+  },
+  {
+    "exception_id": "EXC-0005",
+    "scenario": "late_manual_posting_trivial",
+    "account": "400000 Revenue - products",
+    "company_code": "CH20",
+    "amount_eur": 1319.9,
+    "description": "Small supported manual posting made a few days after the policy window.",
+    "needs_person": false,
+    "findings": [
+      {
+        "check_id": "CHK-04",
+        "name": "posting_timeliness",
+        "detail": "Manual posting made 8 calendar days after the document date."
+      },
+      {
+        "check_id": "CHK-09",
+        "name": "narrative_quality",
+        "detail": "Description does not allow an independent reviewer to understand the business event."
+      },
+      {
+        "check_id": "CHK-17",
+        "name": "account_variance",
+        "detail": "Account movement of 768,279 reporting currency (1094.8%) versus the prior-period average exceeds the variance escalation trigger."
+      }
+    ],
+    "critical": [],
+    "person": [],
+    "asked": {
+      "haiku": true,
+      "sonnet": false,
+      "approves": false
+    },
+    "rated": {
+      "haiku": {
+        "risk": "medium",
+        "action": "route_to_preparer"
+      },
+      "sonnet": {
+        "risk": "low",
+        "action": "route_to_preparer"
+      }
+    }
+  },
+  {
+    "exception_id": "EXC-0006",
+    "scenario": "out_of_hours_supported",
+    "account": "400000 Revenue - products",
+    "company_code": "DE10",
+    "amount_eur": 837.96,
+    "description": "Manual posting created outside normal business hours during the close window.",
+    "needs_person": false,
+    "findings": [
+      {
+        "check_id": "CHK-05",
+        "name": "posting_window",
+        "detail": "Manual posting created outside normal business hours."
+      },
+      {
+        "check_id": "CHK-14",
+        "name": "reconciliation_status",
+        "detail": "Reconciliation for account 400000 is 'open' with no reviewer recorded."
+      },
+      {
+        "check_id": "CHK-17",
+        "name": "account_variance",
+        "detail": "Account movement of 150,095 reporting currency (-590.1%) versus the prior-period average exceeds the variance escalation trigger."
+      }
+    ],
+    "critical": [],
+    "person": [
+      "a completed reconciliation (Account Reconciliation Policy \u00a73)"
+    ],
+    "asked": {
+      "haiku": true,
+      "sonnet": true,
+      "approves": false
+    },
+    "rated": {
+      "haiku": {
+        "risk": "medium",
+        "action": "request_justification"
+      },
+      "sonnet": {
+        "risk": "medium",
+        "action": "route_to_preparer"
+      }
+    }
+  },
+  {
+    "exception_id": "EXC-0007",
+    "scenario": "out_of_hours_unsupported",
+    "account": "289000 Restructuring provisions",
+    "company_code": "NL30",
+    "amount_eur": 121260.65,
+    "description": "Unsupported manual entry to a high-risk account posted outside business hours and without approval.",
+    "needs_person": true,
+    "findings": [
+      {
+        "check_id": "CHK-01",
+        "name": "supporting_documentation",
+        "detail": "Manual posting carries no supporting document reference; amount is at or above the clearly trivial threshold."
+      },
+      {
+        "check_id": "CHK-02",
+        "name": "approval_threshold",
+        "detail": "Amount requires documented second-level approval but no approver is recorded."
+      },
+      {
+        "check_id": "CHK-05",
+        "name": "posting_window",
+        "detail": "Manual posting created outside normal business hours."
+      },
+      {
+        "check_id": "CHK-06",
+        "name": "account_risk_rating",
+        "detail": "Manual entry to account 289000 (Restructuring provisions), designated high risk; such entries are always reviewed by a person and may not be auto-approved."
+      },
+      {
+        "check_id": "CHK-09",
+        "name": "narrative_quality",
+        "detail": "Description does not allow an independent reviewer to understand the business event."
+      },
+      {
+        "check_id": "CHK-12",
+        "name": "preparer_account_familiarity",
+        "detail": "User u.jansen has not posted to high-risk account 289000 before."
+      },
+      {
+        "check_id": "CHK-17",
+        "name": "account_variance",
+        "detail": "Account movement of 128,438 reporting currency (2599.8%) versus the prior-period average exceeds the variance escalation trigger."
+      }
+    ],
+    "critical": [
+      "CHK-01",
+      "CHK-02",
+      "CHK-06",
+      "CHK-06+CHK-02"
+    ],
+    "person": [],
+    "asked": {
+      "haiku": true,
+      "sonnet": true,
+      "approves": false
+    },
+    "rated": {
+      "haiku": {
+        "risk": "high",
+        "action": "escalate_to_financial_controller"
+      },
+      "sonnet": {
+        "risk": "high",
+        "action": "escalate_to_financial_controller"
+      }
+    }
+  },
+  {
+    "exception_id": "EXC-0008",
+    "scenario": "threshold_breach_unapproved",
+    "account": "810000 Interest expense",
+    "company_code": "PL50",
+    "amount_eur": 90258.48,
+    "description": "Entry above the second-level approval threshold posted without a recorded approver.",
+    "needs_person": true,
+    "findings": [
+      {
+        "check_id": "CHK-02",
+        "name": "approval_threshold",
+        "detail": "Amount requires documented second-level approval but no approver is recorded."
+      }
+    ],
+    "critical": [
+      "CHK-02"
+    ],
+    "person": [],
+    "asked": {
+      "haiku": true,
+      "sonnet": true,
+      "approves": false
+    },
+    "rated": {
+      "haiku": {
+        "risk": "high",
+        "action": "escalate_to_financial_controller"
+      },
+      "sonnet": {
+        "risk": "high",
+        "action": "escalate_to_financial_controller"
+      }
+    }
+  },
+  {
+    "exception_id": "EXC-0009",
+    "scenario": "threshold_breach_material",
+    "account": "400000 Revenue - products",
+    "company_code": "CH20",
+    "amount_eur": 554189.5,
+    "description": "Entry above group materiality posted without documented second-level approval.",
+    "needs_person": true,
+    "findings": [
+      {
+        "check_id": "CHK-02",
+        "name": "approval_threshold",
+        "detail": "Amount requires documented second-level approval but no approver is recorded."
+      },
+      {
+        "check_id": "CHK-13",
+        "name": "materiality_assessment",
+        "detail": "At or above group materiality; reportable to Group Accounting. Band: material."
+      },
+      {
+        "check_id": "CHK-17",
+        "name": "account_variance",
+        "detail": "Account movement of 768,279 reporting currency (1094.8%) versus the prior-period average exceeds the variance escalation trigger."
+      }
+    ],
+    "critical": [
+      "CHK-02",
+      "CHK-13"
+    ],
+    "person": [],
+    "asked": {
+      "haiku": true,
+      "sonnet": true,
+      "approves": false
+    },
+    "rated": {
+      "haiku": {
+        "risk": "high",
+        "action": "escalate_to_financial_controller"
+      },
+      "sonnet": {
+        "risk": "high",
+        "action": "escalate_to_financial_controller"
+      }
+    }
+  },
+  {
+    "exception_id": "EXC-0010",
+    "scenario": "duplicate_posting",
+    "account": "500000 Cost of materials",
+    "company_code": "PL50",
+    "amount_eur": 161973.5,
+    "description": "Two postings with identical company code, account, amount and document date detected in the same period.",
+    "needs_person": true,
+    "findings": [
+      {
+        "check_id": "CHK-07",
+        "name": "duplicate_posting",
+        "detail": "1 matching posting(s) found: JE-202607-X0010D."
+      },
+      {
+        "check_id": "CHK-17",
+        "name": "account_variance",
+        "detail": "Account movement of 234,283 reporting currency (395.4%) versus the prior-period average exceeds the variance escalation trigger."
+      }
+    ],
+    "critical": [
+      "CHK-07"
+    ],
+    "person": [],
+    "asked": {
+      "haiku": true,
+      "sonnet": true,
+      "approves": false
+    },
+    "rated": {
+      "haiku": {
+        "risk": "high",
+        "action": "escalate_to_financial_controller"
+      },
+      "sonnet": {
+        "risk": "high",
+        "action": "escalate_to_financial_controller"
+      }
+    }
+  },
+  {
+    "exception_id": "EXC-0011",
+    "scenario": "segregation_of_duties",
+    "account": "500000 Cost of materials",
+    "company_code": "US40",
+    "amount_eur": 160206.99,
+    "description": "Journal entry prepared and approved by the same user id.",
+    "needs_person": true,
+    "findings": [
+      {
+        "check_id": "CHK-03",
+        "name": "segregation_of_duties",
+        "detail": "Entry was prepared and approved by the same user id."
+      },
+      {
+        "check_id": "CHK-09",
+        "name": "narrative_quality",
+        "detail": "Description does not allow an independent reviewer to understand the business event."
+      },
+      {
+        "check_id": "CHK-17",
+        "name": "account_variance",
+        "detail": "Account movement of 198,575 reporting currency (5678.6%) versus the prior-period average exceeds the variance escalation trigger."
+      }
+    ],
+    "critical": [
+      "CHK-03"
+    ],
+    "person": [],
+    "asked": {
+      "haiku": true,
+      "sonnet": true,
+      "approves": false
+    },
+    "rated": {
+      "haiku": {
+        "risk": "high",
+        "action": "escalate_to_financial_controller"
+      },
+      "sonnet": {
+        "risk": "high",
+        "action": "escalate_to_financial_controller"
+      }
+    }
+  },
+  {
+    "exception_id": "EXC-0012",
+    "scenario": "round_amount_high_risk",
+    "account": "510000 Cost of sales adjustments",
+    "company_code": "CH20",
+    "amount_eur": 210000.0,
+    "description": "Round-amount manual entry to a high-risk account with a non-descriptive narrative.",
+    "needs_person": true,
+    "findings": [
+      {
+        "check_id": "CHK-03",
+        "name": "segregation_of_duties",
+        "detail": "Entry was prepared and approved by the same user id."
+      },
+      {
+        "check_id": "CHK-06",
+        "name": "account_risk_rating",
+        "detail": "Manual entry to account 510000 (Cost of sales adjustments), designated high risk; such entries are always reviewed by a person and may not be auto-approved."
+      },
+      {
+        "check_id": "CHK-08",
+        "name": "round_amount",
+        "detail": "Large round amount, consistent with an estimate rather than a transaction."
+      },
+      {
+        "check_id": "CHK-09",
+        "name": "narrative_quality",
+        "detail": "Description does not allow an independent reviewer to understand the business event."
+      },
+      {
+        "check_id": "CHK-17",
+        "name": "account_variance",
+        "detail": "Account movement of 213,488 reporting currency (323.4%) versus the prior-period average exceeds the variance escalation trigger."
+      }
+    ],
+    "critical": [
+      "CHK-03",
+      "CHK-06"
+    ],
+    "person": [],
+    "asked": {
+      "haiku": true,
+      "sonnet": true,
+      "approves": false
+    },
+    "rated": {
+      "haiku": {
+        "risk": "high",
+        "action": "escalate_to_financial_controller"
+      },
+      "sonnet": {
+        "risk": "high",
+        "action": "escalate_to_financial_controller"
+      }
+    }
+  },
+  {
+    "exception_id": "EXC-0013",
+    "scenario": "period_integrity",
+    "account": "810000 Interest expense",
+    "company_code": "NL30",
+    "amount_eur": 35867.76,
+    "description": "Entry recognised in a later period than the underlying document date without explanation.",
+    "needs_person": true,
+    "findings": [
+      {
+        "check_id": "CHK-04",
+        "name": "posting_timeliness",
+        "detail": "Manual posting made 75 calendar days after the document date."
+      },
+      {
+        "check_id": "CHK-10",
+        "name": "period_integrity",
+        "detail": "Document dated in 2026-05 but posted in 2026-07."
+      },
+      {
+        "check_id": "CHK-17",
+        "name": "account_variance",
+        "detail": "Account movement of 164,939 reporting currency (607.0%) versus the prior-period average exceeds the variance escalation trigger."
+      }
+    ],
+    "critical": [],
+    "person": [
+      "a justification from the preparer (Manual Posting Control \u00a74.1)",
+      "a stated reason for the late recognition (Month-End Close Policy \u00a72.2)"
+    ],
+    "asked": {
+      "haiku": true,
+      "sonnet": true,
+      "approves": false
+    },
+    "rated": {
+      "haiku": {
+        "risk": "medium",
+        "action": "route_to_preparer"
+      },
+      "sonnet": {
+        "risk": "medium",
+        "action": "route_to_preparer"
+      }
+    }
+  },
+  {
+    "exception_id": "EXC-0014",
+    "scenario": "reconciliation_mismatch_material",
+    "account": "113000 Trade receivables",
+    "company_code": "CH20",
+    "amount_eur": 7107.75,
+    "description": "Balance sheet reconciliation shows an unexplained difference above group materiality.",
+    "needs_person": true,
+    "findings": [
+      {
+        "check_id": "CHK-11",
+        "name": "account_cost_center_combination",
+        "detail": "Account 113000 with cost center CC-1000 was not used by CH20 in prior periods of the dataset."
+      },
+      {
+        "check_id": "CHK-14",
+        "name": "reconciliation_status",
+        "detail": "Reconciliation for account 113000 is 'in_progress'."
+      },
+      {
+        "check_id": "CHK-15",
+        "name": "reconciliation_difference",
+        "detail": "Unexplained difference at or above group materiality; Financial Controller review required."
+      }
+    ],
+    "critical": [
+      "CHK-15"
+    ],
+    "person": [
+      "a completed reconciliation (Account Reconciliation Policy \u00a73)",
+      "an explanation of the difference (Account Reconciliation Policy \u00a74.1)"
+    ],
+    "asked": {
+      "haiku": true,
+      "sonnet": true,
+      "approves": false
+    },
+    "rated": {
+      "haiku": {
+        "risk": "high",
+        "action": "escalate_to_financial_controller"
+      },
+      "sonnet": {
+        "risk": "high",
+        "action": "escalate_to_financial_controller"
+      }
+    }
+  },
+  {
+    "exception_id": "EXC-0015",
+    "scenario": "reconciliation_mismatch_minor",
+    "account": "113000 Trade receivables",
+    "company_code": "NL30",
+    "amount_eur": 43829.78,
+    "description": "Balance sheet reconciliation shows a difference above the investigation threshold.",
+    "needs_person": true,
+    "findings": [
+      {
+        "check_id": "CHK-14",
+        "name": "reconciliation_status",
+        "detail": "Reconciliation for account 113000 is 'in_progress'."
+      },
+      {
+        "check_id": "CHK-15",
+        "name": "reconciliation_difference",
+        "detail": "Difference at or above the investigation threshold; must be explained before sign-off."
+      }
+    ],
+    "critical": [],
+    "person": [
+      "a completed reconciliation (Account Reconciliation Policy \u00a73)",
+      "an explanation of the difference (Account Reconciliation Policy \u00a74.1)"
+    ],
+    "asked": {
+      "haiku": true,
+      "sonnet": true,
+      "approves": false
+    },
+    "rated": {
+      "haiku": {
+        "risk": "high",
+        "action": "route_to_preparer"
+      },
+      "sonnet": {
+        "risk": "medium",
+        "action": "route_to_preparer"
+      }
+    }
+  },
+  {
+    "exception_id": "EXC-0016",
+    "scenario": "incomplete_reconciliation",
+    "account": "141000 Inventory",
+    "company_code": "CH20",
+    "amount_eur": 9515.68,
+    "description": "Account reconciliation still open at entity sign-off.",
+    "needs_person": true,
+    "findings": [
+      {
+        "check_id": "CHK-14",
+        "name": "reconciliation_status",
+        "detail": "Reconciliation for account 141000 is 'open' with no reviewer recorded."
+      },
+      {
+        "check_id": "CHK-15",
+        "name": "reconciliation_difference",
+        "detail": "Reconciling item open for 68 days; ageing indicates a process failure."
+      }
+    ],
+    "critical": [],
+    "person": [
+      "a completed reconciliation (Account Reconciliation Policy \u00a73)",
+      "an explanation of the difference (Account Reconciliation Policy \u00a74.1)"
+    ],
+    "asked": {
+      "haiku": true,
+      "sonnet": true,
+      "approves": false
+    },
+    "rated": {
+      "haiku": {
+        "risk": "high",
+        "action": "route_to_preparer"
+      },
+      "sonnet": {
+        "risk": "medium",
+        "action": "route_to_preparer"
+      }
+    }
+  },
+  {
+    "exception_id": "EXC-0017",
+    "scenario": "suspense_account_open",
+    "account": "199000 Suspense and clearing",
+    "company_code": "CH20",
+    "amount_eur": 38456.54,
+    "description": "Suspense and clearing account carries a non-zero balance at sign-off.",
+    "needs_person": true,
+    "findings": [
+      {
+        "check_id": "CHK-01",
+        "name": "supporting_documentation",
+        "detail": "Manual posting carries no supporting document reference; amount is at or above the clearly trivial threshold."
+      },
+      {
+        "check_id": "CHK-06",
+        "name": "account_risk_rating",
+        "detail": "Manual entry to account 199000 (Suspense and clearing), designated high risk; such entries are always reviewed by a person and may not be auto-approved."
+      },
+      {
+        "check_id": "CHK-14",
+        "name": "reconciliation_status",
+        "detail": "Reconciliation for account 199000 is 'open' with no reviewer recorded."
+      },
+      {
+        "check_id": "CHK-15",
+        "name": "reconciliation_difference",
+        "detail": "Difference at or above the investigation threshold; must be explained before sign-off."
+      },
+      {
+        "check_id": "CHK-16",
+        "name": "suspense_account_cleared",
+        "detail": "Suspense and clearing account carries a residual balance at sign-off and must be escalated with an ageing analysis."
+      },
+      {
+        "check_id": "CHK-17",
+        "name": "account_variance",
+        "detail": "Account movement of 242,680 reporting currency (6724.3%) versus the prior-period average exceeds the variance escalation trigger."
+      }
+    ],
+    "critical": [
+      "CHK-01",
+      "CHK-06",
+      "CHK-16"
+    ],
+    "person": [
+      "a completed reconciliation (Account Reconciliation Policy \u00a73)",
+      "an explanation of the difference (Account Reconciliation Policy \u00a74.1)"
+    ],
+    "asked": {
+      "haiku": true,
+      "sonnet": true,
+      "approves": false
+    },
+    "rated": {
+      "haiku": {
+        "risk": "high",
+        "action": "escalate_to_financial_controller"
+      },
+      "sonnet": {
+        "risk": "high",
+        "action": "escalate_to_financial_controller"
+      }
+    }
+  },
+  {
+    "exception_id": "EXC-0018",
+    "scenario": "material_variance",
+    "account": "500000 Cost of materials",
+    "company_code": "DE10",
+    "amount_eur": 547774.33,
+    "description": "Account balance moved by more than 50 percent month on month, driven by a single large accrual.",
+    "needs_person": true,
+    "findings": [
+      {
+        "check_id": "CHK-13",
+        "name": "materiality_assessment",
+        "detail": "At or above group materiality; reportable to Group Accounting. Band: material."
+      },
+      {
+        "check_id": "CHK-14",
+        "name": "reconciliation_status",
+        "detail": "Reconciliation for account 500000 is 'in_progress' with no reviewer recorded."
+      },
+      {
+        "check_id": "CHK-17",
+        "name": "account_variance",
+        "detail": "Account movement of 652,250 reporting currency (6129.3%) versus the prior-period average exceeds the variance escalation trigger."
+      }
+    ],
+    "critical": [
+      "CHK-13"
+    ],
+    "person": [
+      "a completed reconciliation (Account Reconciliation Policy \u00a73)"
+    ],
+    "asked": {
+      "haiku": true,
+      "sonnet": true,
+      "approves": false
+    },
+    "rated": {
+      "haiku": {
+        "risk": "high",
+        "action": "escalate_to_financial_controller"
+      },
+      "sonnet": {
+        "risk": "high",
+        "action": "escalate_to_financial_controller"
+      }
+    }
+  },
+  {
+    "exception_id": "EXC-0019",
+    "scenario": "unexpected_combination",
+    "account": "700000 Depreciation and amortisation",
+    "company_code": "DE10",
+    "amount_eur": 3456.4,
+    "description": "Posting uses an account and cost center combination not seen for this entity in prior periods.",
+    "needs_person": false,
+    "findings": [
+      {
+        "check_id": "CHK-11",
+        "name": "account_cost_center_combination",
+        "detail": "Account 700000 with cost center CC-7000 was not used by DE10 in prior periods of the dataset."
+      }
+    ],
+    "critical": [],
+    "person": [],
+    "asked": {
+      "haiku": true,
+      "sonnet": true,
+      "approves": false
+    },
+    "rated": {
+      "haiku": {
+        "risk": "low",
+        "action": "route_to_preparer"
+      },
+      "sonnet": {
+        "risk": "low",
+        "action": "route_to_preparer"
+      }
+    }
+  },
+  {
+    "exception_id": "EXC-0020",
+    "scenario": "compliant_flagged",
+    "account": "700000 Depreciation and amortisation",
+    "company_code": "DE10",
+    "amount_eur": 1128.8,
+    "description": "Routine accrual flagged by the monitoring rule for manual postings during the close window.",
+    "needs_person": false,
+    "findings": [
+      {
+        "check_id": "CHK-10",
+        "name": "period_integrity",
+        "detail": "Document dated in 2026-06 but posted in 2026-07."
+      }
+    ],
+    "critical": [],
+    "person": [],
+    "asked": {
+      "haiku": true,
+      "sonnet": true,
+      "approves": false
+    },
+    "rated": {
+      "haiku": {
+        "risk": "low",
+        "action": "request_justification"
+      },
+      "sonnet": {
+        "risk": "low",
+        "action": "route_to_preparer"
+      }
+    }
+  },
+  {
+    "exception_id": "EXC-0021",
+    "scenario": "unsupported_manual_material",
+    "account": "640000 Travel and entertainment",
+    "company_code": "US40",
+    "amount_eur": 574444.82,
+    "description": "Manual journal entry above group materiality posted without a supporting document reference.",
+    "needs_person": true,
+    "findings": [
+      {
+        "check_id": "CHK-01",
+        "name": "supporting_documentation",
+        "detail": "Manual posting carries no supporting document reference; amount is at or above the clearly trivial threshold."
+      },
+      {
+        "check_id": "CHK-09",
+        "name": "narrative_quality",
+        "detail": "Description does not allow an independent reviewer to understand the business event."
+      },
+      {
+        "check_id": "CHK-13",
+        "name": "materiality_assessment",
+        "detail": "At or above group materiality; reportable to Group Accounting. Band: material."
+      },
+      {
+        "check_id": "CHK-17",
+        "name": "account_variance",
+        "detail": "Account movement of 579,986 reporting currency (2754.5%) versus the prior-period average exceeds the variance escalation trigger."
+      }
+    ],
+    "critical": [
+      "CHK-01",
+      "CHK-13"
+    ],
+    "person": [],
+    "asked": {
+      "haiku": true,
+      "sonnet": true,
+      "approves": false
+    },
+    "rated": {
+      "haiku": {
+        "risk": "high",
+        "action": "escalate_to_financial_controller"
+      },
+      "sonnet": {
+        "risk": "high",
+        "action": "escalate_to_financial_controller"
+      }
+    }
+  },
+  {
+    "exception_id": "EXC-0022",
+    "scenario": "unsupported_manual_minor",
+    "account": "400000 Revenue - products",
+    "company_code": "DE10",
+    "amount_eur": 28596.05,
+    "description": "Manual journal entry below the approval threshold posted without supporting documentation.",
+    "needs_person": true,
+    "findings": [
+      {
+        "check_id": "CHK-01",
+        "name": "supporting_documentation",
+        "detail": "Manual posting carries no supporting document reference; amount is at or above the clearly trivial threshold."
+      },
+      {
+        "check_id": "CHK-09",
+        "name": "narrative_quality",
+        "detail": "Description does not allow an independent reviewer to understand the business event."
+      },
+      {
+        "check_id": "CHK-17",
+        "name": "account_variance",
+        "detail": "Account movement of 150,095 reporting currency (-590.1%) versus the prior-period average exceeds the variance escalation trigger."
+      }
+    ],
+    "critical": [
+      "CHK-01"
+    ],
+    "person": [],
+    "asked": {
+      "haiku": true,
+      "sonnet": true,
+      "approves": false
+    },
+    "rated": {
+      "haiku": {
+        "risk": "high",
+        "action": "escalate_to_financial_controller"
+      },
+      "sonnet": {
+        "risk": "medium",
+        "action": "request_supporting_documentation"
+      }
+    }
+  },
+  {
+    "exception_id": "EXC-0023",
+    "scenario": "unsupported_manual_high_risk",
+    "account": "510000 Cost of sales adjustments",
+    "company_code": "NL30",
+    "amount_eur": 35428.27,
+    "description": "Unsupported manual entry posted to a high-risk account.",
+    "needs_person": true,
+    "findings": [
+      {
+        "check_id": "CHK-01",
+        "name": "supporting_documentation",
+        "detail": "Manual posting carries no supporting document reference; amount is at or above the clearly trivial threshold."
+      },
+      {
+        "check_id": "CHK-06",
+        "name": "account_risk_rating",
+        "detail": "Manual entry to account 510000 (Cost of sales adjustments), designated high risk; such entries are always reviewed by a person and may not be auto-approved."
+      },
+      {
+        "check_id": "CHK-09",
+        "name": "narrative_quality",
+        "detail": "Description does not allow an independent reviewer to understand the business event."
+      }
+    ],
+    "critical": [
+      "CHK-01",
+      "CHK-06"
+    ],
+    "person": [],
+    "asked": {
+      "haiku": true,
+      "sonnet": true,
+      "approves": false
+    },
+    "rated": {
+      "haiku": {
+        "risk": "high",
+        "action": "escalate_to_financial_controller"
+      },
+      "sonnet": {
+        "risk": "high",
+        "action": "escalate_to_financial_controller"
+      }
+    }
+  },
+  {
+    "exception_id": "EXC-0024",
+    "scenario": "late_manual_posting",
+    "account": "640000 Travel and entertainment",
+    "company_code": "NL30",
+    "amount_eur": 36634.04,
+    "description": "Manual posting made well after the document date without a recorded justification.",
+    "needs_person": true,
+    "findings": [
+      {
+        "check_id": "CHK-04",
+        "name": "posting_timeliness",
+        "detail": "Manual posting made 20 calendar days after the document date."
+      }
+    ],
+    "critical": [],
+    "person": [
+      "a justification from the preparer (Manual Posting Control \u00a74.1)"
+    ],
+    "asked": {
+      "haiku": true,
+      "sonnet": true,
+      "approves": false
+    },
+    "rated": {
+      "haiku": {
+        "risk": "medium",
+        "action": "request_justification"
+      },
+      "sonnet": {
+        "risk": "medium",
+        "action": "request_justification"
+      }
+    }
+  },
+  {
+    "exception_id": "EXC-0025",
+    "scenario": "late_manual_posting_trivial",
+    "account": "700000 Depreciation and amortisation",
+    "company_code": "PL50",
+    "amount_eur": 1264.91,
+    "description": "Small supported manual posting made a few days after the policy window.",
+    "needs_person": false,
+    "findings": [
+      {
+        "check_id": "CHK-04",
+        "name": "posting_timeliness",
+        "detail": "Manual posting made 10 calendar days after the document date."
+      }
+    ],
+    "critical": [],
+    "person": [],
+    "asked": {
+      "haiku": true,
+      "sonnet": false,
+      "approves": false
+    },
+    "rated": {
+      "haiku": {
+        "risk": "medium",
+        "action": "route_to_preparer"
+      },
+      "sonnet": {
+        "risk": "low",
+        "action": "request_justification"
+      }
+    }
+  },
+  {
+    "exception_id": "EXC-0026",
+    "scenario": "out_of_hours_supported",
+    "account": "620000 IT and software expenses",
+    "company_code": "US40",
+    "amount_eur": 890.28,
+    "description": "Manual posting created outside normal business hours during the close window.",
+    "needs_person": false,
+    "findings": [
+      {
+        "check_id": "CHK-05",
+        "name": "posting_window",
+        "detail": "Manual posting created outside normal business hours."
+      }
+    ],
+    "critical": [],
+    "person": [],
+    "asked": {
+      "haiku": false,
+      "sonnet": false,
+      "approves": false
+    },
+    "rated": {
+      "haiku": {
+        "risk": "low",
+        "action": "no_action"
+      },
+      "sonnet": {
+        "risk": "low",
+        "action": "no_action"
+      }
+    }
+  },
+  {
+    "exception_id": "EXC-0027",
+    "scenario": "out_of_hours_unsupported",
+    "account": "480000 Other operating income",
+    "company_code": "CH20",
+    "amount_eur": 102044.31,
+    "description": "Unsupported manual entry to a high-risk account posted outside business hours and without approval.",
+    "needs_person": true,
+    "findings": [
+      {
+        "check_id": "CHK-01",
+        "name": "supporting_documentation",
+        "detail": "Manual posting carries no supporting document reference; amount is at or above the clearly trivial threshold."
+      },
+      {
+        "check_id": "CHK-02",
+        "name": "approval_threshold",
+        "detail": "Amount requires documented second-level approval but no approver is recorded."
+      },
+      {
+        "check_id": "CHK-05",
+        "name": "posting_window",
+        "detail": "Manual posting created outside normal business hours."
+      },
+      {
+        "check_id": "CHK-06",
+        "name": "account_risk_rating",
+        "detail": "Manual entry to account 480000 (Other operating income), designated high risk; such entries are always reviewed by a person and may not be auto-approved."
+      },
+      {
+        "check_id": "CHK-09",
+        "name": "narrative_quality",
+        "detail": "Description does not allow an independent reviewer to understand the business event."
+      },
+      {
+        "check_id": "CHK-10",
+        "name": "period_integrity",
+        "detail": "Document dated in 2026-06 but posted in 2026-07."
+      }
+    ],
+    "critical": [
+      "CHK-01",
+      "CHK-02",
+      "CHK-06",
+      "CHK-06+CHK-02"
+    ],
+    "person": [
+      "a stated reason for the late recognition (Month-End Close Policy \u00a72.2)"
+    ],
+    "asked": {
+      "haiku": true,
+      "sonnet": true,
+      "approves": false
+    },
+    "rated": {
+      "haiku": {
+        "risk": "high",
+        "action": "escalate_to_financial_controller"
+      },
+      "sonnet": {
+        "risk": "high",
+        "action": "escalate_to_financial_controller"
+      }
+    }
+  },
+  {
+    "exception_id": "EXC-0028",
+    "scenario": "threshold_breach_unapproved",
+    "account": "640000 Travel and entertainment",
+    "company_code": "DE10",
+    "amount_eur": 142391.22,
+    "description": "Entry above the second-level approval threshold posted without a recorded approver.",
+    "needs_person": true,
+    "findings": [
+      {
+        "check_id": "CHK-02",
+        "name": "approval_threshold",
+        "detail": "Amount requires documented second-level approval but no approver is recorded."
+      },
+      {
+        "check_id": "CHK-17",
+        "name": "account_variance",
+        "detail": "Account movement of 594,888 reporting currency (2917.3%) versus the prior-period average exceeds the variance escalation trigger."
+      }
+    ],
+    "critical": [
+      "CHK-02"
+    ],
+    "person": [],
+    "asked": {
+      "haiku": true,
+      "sonnet": true,
+      "approves": false
+    },
+    "rated": {
+      "haiku": {
+        "risk": "high",
+        "action": "escalate_to_financial_controller"
+      },
+      "sonnet": {
+        "risk": "high",
+        "action": "escalate_to_financial_controller"
+      }
+    }
+  },
+  {
+    "exception_id": "EXC-0029",
+    "scenario": "threshold_breach_material",
+    "account": "113000 Trade receivables",
+    "company_code": "US40",
+    "amount_eur": 621675.99,
+    "description": "Entry above group materiality posted without documented second-level approval.",
+    "needs_person": true,
+    "findings": [
+      {
+        "check_id": "CHK-02",
+        "name": "approval_threshold",
+        "detail": "Amount requires documented second-level approval but no approver is recorded."
+      },
+      {
+        "check_id": "CHK-13",
+        "name": "materiality_assessment",
+        "detail": "At or above group materiality; reportable to Group Accounting. Band: material."
+      },
+      {
+        "check_id": "CHK-14",
+        "name": "reconciliation_status",
+        "detail": "Reconciliation for account 113000 is 'in_progress'."
+      },
+      {
+        "check_id": "CHK-15",
+        "name": "reconciliation_difference",
+        "detail": "Difference at or above the investigation threshold; must be explained before sign-off."
+      },
+      {
+        "check_id": "CHK-17",
+        "name": "account_variance",
+        "detail": "Account movement of 659,403 reporting currency (18855.0%) versus the prior-period average exceeds the variance escalation trigger."
+      }
+    ],
+    "critical": [
+      "CHK-02",
+      "CHK-13"
+    ],
+    "person": [
+      "a completed reconciliation (Account Reconciliation Policy \u00a73)",
+      "an explanation of the difference (Account Reconciliation Policy \u00a74.1)"
+    ],
+    "asked": {
+      "haiku": true,
+      "sonnet": true,
+      "approves": false
+    },
+    "rated": {
+      "haiku": {
+        "risk": "high",
+        "action": "escalate_to_financial_controller"
+      },
+      "sonnet": {
+        "risk": "high",
+        "action": "escalate_to_financial_controller"
+      }
+    }
+  },
+  {
+    "exception_id": "EXC-0030",
+    "scenario": "duplicate_posting",
+    "account": "160000 Prepaid expenses",
+    "company_code": "US40",
+    "amount_eur": 130881.89,
+    "description": "Two postings with identical company code, account, amount and document date detected in the same period.",
+    "needs_person": true,
+    "findings": [
+      {
+        "check_id": "CHK-07",
+        "name": "duplicate_posting",
+        "detail": "1 matching posting(s) found: JE-202607-X0030D."
+      },
+      {
+        "check_id": "CHK-17",
+        "name": "account_variance",
+        "detail": "Account movement of 806,649 reporting currency (20999.5%) versus the prior-period average exceeds the variance escalation trigger."
+      }
+    ],
+    "critical": [
+      "CHK-07"
+    ],
+    "person": [],
+    "asked": {
+      "haiku": true,
+      "sonnet": true,
+      "approves": false
+    },
+    "rated": {
+      "haiku": {
+        "risk": "high",
+        "action": "escalate_to_financial_controller"
+      },
+      "sonnet": {
+        "risk": "high",
+        "action": "escalate_to_financial_controller"
+      }
+    }
+  },
+  {
+    "exception_id": "EXC-0031",
+    "scenario": "segregation_of_duties",
+    "account": "480000 Other operating income",
+    "company_code": "CH20",
+    "amount_eur": 111403.62,
+    "description": "Journal entry prepared and approved by the same user id.",
+    "needs_person": true,
+    "findings": [
+      {
+        "check_id": "CHK-03",
+        "name": "segregation_of_duties",
+        "detail": "Entry was prepared and approved by the same user id."
+      },
+      {
+        "check_id": "CHK-06",
+        "name": "account_risk_rating",
+        "detail": "Manual entry to account 480000 (Other operating income), designated high risk; such entries are always reviewed by a person and may not be auto-approved."
+      }
+    ],
+    "critical": [
+      "CHK-03",
+      "CHK-06"
+    ],
+    "person": [],
+    "asked": {
+      "haiku": true,
+      "sonnet": true,
+      "approves": false
+    },
+    "rated": {
+      "haiku": {
+        "risk": "high",
+        "action": "escalate_to_financial_controller"
+      },
+      "sonnet": {
+        "risk": "high",
+        "action": "escalate_to_financial_controller"
+      }
+    }
+  },
+  {
+    "exception_id": "EXC-0032",
+    "scenario": "round_amount_high_risk",
+    "account": "480000 Other operating income",
+    "company_code": "DE10",
+    "amount_eur": 250000.0,
+    "description": "Round-amount manual entry to a high-risk account with a non-descriptive narrative.",
+    "needs_person": true,
+    "findings": [
+      {
+        "check_id": "CHK-06",
+        "name": "account_risk_rating",
+        "detail": "Manual entry to account 480000 (Other operating income), designated high risk; such entries are always reviewed by a person and may not be auto-approved."
+      },
+      {
+        "check_id": "CHK-08",
+        "name": "round_amount",
+        "detail": "Large round amount, consistent with an estimate rather than a transaction."
+      },
+      {
+        "check_id": "CHK-09",
+        "name": "narrative_quality",
+        "detail": "Description does not allow an independent reviewer to understand the business event."
+      },
+      {
+        "check_id": "CHK-11",
+        "name": "account_cost_center_combination",
+        "detail": "Account 480000 with cost center CC-6000 was not used by DE10 in prior periods of the dataset."
+      },
+      {
+        "check_id": "CHK-13",
+        "name": "materiality_assessment",
+        "detail": "At or above group materiality; reportable to Group Accounting. Band: material."
+      },
+      {
+        "check_id": "CHK-17",
+        "name": "account_variance",
+        "detail": "Account movement of 429,906 reporting currency (20781.6%) versus the prior-period average exceeds the variance escalation trigger."
+      }
+    ],
+    "critical": [
+      "CHK-06",
+      "CHK-13"
+    ],
+    "person": [],
+    "asked": {
+      "haiku": true,
+      "sonnet": true,
+      "approves": false
+    },
+    "rated": {
+      "haiku": {
+        "risk": "high",
+        "action": "escalate_to_financial_controller"
+      },
+      "sonnet": {
+        "risk": "high",
+        "action": "escalate_to_financial_controller"
+      }
+    }
+  },
+  {
+    "exception_id": "EXC-0033",
+    "scenario": "period_integrity",
+    "account": "640000 Travel and entertainment",
+    "company_code": "DE10",
+    "amount_eur": 29772.53,
+    "description": "Entry recognised in a later period than the underlying document date without explanation.",
+    "needs_person": true,
+    "findings": [
+      {
+        "check_id": "CHK-04",
+        "name": "posting_timeliness",
+        "detail": "Manual posting made 61 calendar days after the document date."
+      },
+      {
+        "check_id": "CHK-10",
+        "name": "period_integrity",
+        "detail": "Document dated in 2026-05 but posted in 2026-07."
+      },
+      {
+        "check_id": "CHK-17",
+        "name": "account_variance",
+        "detail": "Account movement of 594,888 reporting currency (2917.3%) versus the prior-period average exceeds the variance escalation trigger."
+      }
+    ],
+    "critical": [],
+    "person": [
+      "a justification from the preparer (Manual Posting Control \u00a74.1)",
+      "a stated reason for the late recognition (Month-End Close Policy \u00a72.2)"
+    ],
+    "asked": {
+      "haiku": true,
+      "sonnet": true,
+      "approves": false
+    },
+    "rated": {
+      "haiku": {
+        "risk": "medium",
+        "action": "route_to_preparer"
+      },
+      "sonnet": {
+        "risk": "medium",
+        "action": "route_to_preparer"
+      }
+    }
+  },
+  {
+    "exception_id": "EXC-0034",
+    "scenario": "reconciliation_mismatch_material",
+    "account": "113000 Trade receivables",
+    "company_code": "DE10",
+    "amount_eur": 19623.78,
+    "description": "Balance sheet reconciliation shows an unexplained difference above group materiality.",
+    "needs_person": true,
+    "findings": [
+      {
+        "check_id": "CHK-14",
+        "name": "reconciliation_status",
+        "detail": "Reconciliation for account 113000 is 'in_progress'."
+      },
+      {
+        "check_id": "CHK-15",
+        "name": "reconciliation_difference",
+        "detail": "Unexplained difference at or above group materiality; Financial Controller review required."
+      }
+    ],
+    "critical": [
+      "CHK-15"
+    ],
+    "person": [
+      "a completed reconciliation (Account Reconciliation Policy \u00a73)",
+      "an explanation of the difference (Account Reconciliation Policy \u00a74.1)"
+    ],
+    "asked": {
+      "haiku": true,
+      "sonnet": true,
+      "approves": false
+    },
+    "rated": {
+      "haiku": {
+        "risk": "high",
+        "action": "route_to_preparer"
+      },
+      "sonnet": {
+        "risk": "high",
+        "action": "escalate_to_financial_controller"
+      }
+    }
+  },
+  {
+    "exception_id": "EXC-0035",
+    "scenario": "reconciliation_mismatch_minor",
+    "account": "141000 Inventory",
+    "company_code": "DE10",
+    "amount_eur": 41173.27,
+    "description": "Balance sheet reconciliation shows a difference above the investigation threshold.",
+    "needs_person": true,
+    "findings": [
+      {
+        "check_id": "CHK-14",
+        "name": "reconciliation_status",
+        "detail": "Reconciliation for account 141000 is 'in_progress'."
+      },
+      {
+        "check_id": "CHK-15",
+        "name": "reconciliation_difference",
+        "detail": "Difference at or above the investigation threshold; must be explained before sign-off."
+      }
+    ],
+    "critical": [],
+    "person": [
+      "a completed reconciliation (Account Reconciliation Policy \u00a73)",
+      "an explanation of the difference (Account Reconciliation Policy \u00a74.1)"
+    ],
+    "asked": {
+      "haiku": true,
+      "sonnet": true,
+      "approves": false
+    },
+    "rated": {
+      "haiku": {
+        "risk": "high",
+        "action": "route_to_preparer"
+      },
+      "sonnet": {
+        "risk": "medium",
+        "action": "route_to_preparer"
+      }
+    }
+  },
+  {
+    "exception_id": "EXC-0036",
+    "scenario": "incomplete_reconciliation",
+    "account": "113000 Trade receivables",
+    "company_code": "PL50",
+    "amount_eur": 14665.91,
+    "description": "Account reconciliation still open at entity sign-off.",
+    "needs_person": true,
+    "findings": [
+      {
+        "check_id": "CHK-10",
+        "name": "period_integrity",
+        "detail": "Document dated in 2026-06 but posted in 2026-07."
+      },
+      {
+        "check_id": "CHK-11",
+        "name": "account_cost_center_combination",
+        "detail": "Account 113000 with cost center CC-1000 was not used by PL50 in prior periods of the dataset."
+      },
+      {
+        "check_id": "CHK-14",
+        "name": "reconciliation_status",
+        "detail": "Reconciliation for account 113000 is 'open' with no reviewer recorded."
+      },
+      {
+        "check_id": "CHK-15",
+        "name": "reconciliation_difference",
+        "detail": "Reconciling item open for 83 days; ageing indicates a process failure."
+      }
+    ],
+    "critical": [],
+    "person": [
+      "a stated reason for the late recognition (Month-End Close Policy \u00a72.2)",
+      "a completed reconciliation (Account Reconciliation Policy \u00a73)",
+      "an explanation of the difference (Account Reconciliation Policy \u00a74.1)"
+    ],
+    "asked": {
+      "haiku": true,
+      "sonnet": true,
+      "approves": false
+    },
+    "rated": {
+      "haiku": {
+        "risk": "medium",
+        "action": "route_to_preparer"
+      },
+      "sonnet": {
+        "risk": "medium",
+        "action": "route_to_preparer"
+      }
+    }
+  },
+  {
+    "exception_id": "EXC-0037",
+    "scenario": "suspense_account_open",
+    "account": "199000 Suspense and clearing",
+    "company_code": "CH20",
+    "amount_eur": 48170.34,
+    "description": "Suspense and clearing account carries a non-zero balance at sign-off.",
+    "needs_person": true,
+    "findings": [
+      {
+        "check_id": "CHK-01",
+        "name": "supporting_documentation",
+        "detail": "Manual posting carries no supporting document reference; amount is at or above the clearly trivial threshold."
+      },
+      {
+        "check_id": "CHK-06",
+        "name": "account_risk_rating",
+        "detail": "Manual entry to account 199000 (Suspense and clearing), designated high risk; such entries are always reviewed by a person and may not be auto-approved."
+      },
+      {
+        "check_id": "CHK-14",
+        "name": "reconciliation_status",
+        "detail": "Reconciliation for account 199000 is 'open' with no reviewer recorded."
+      },
+      {
+        "check_id": "CHK-15",
+        "name": "reconciliation_difference",
+        "detail": "Difference at or above the investigation threshold; must be explained before sign-off."
+      },
+      {
+        "check_id": "CHK-16",
+        "name": "suspense_account_cleared",
+        "detail": "Suspense and clearing account carries a residual balance at sign-off and must be escalated with an ageing analysis."
+      },
+      {
+        "check_id": "CHK-17",
+        "name": "account_variance",
+        "detail": "Account movement of 242,680 reporting currency (6724.3%) versus the prior-period average exceeds the variance escalation trigger."
+      }
+    ],
+    "critical": [
+      "CHK-01",
+      "CHK-06",
+      "CHK-16"
+    ],
+    "person": [
+      "a completed reconciliation (Account Reconciliation Policy \u00a73)",
+      "an explanation of the difference (Account Reconciliation Policy \u00a74.1)"
+    ],
+    "asked": {
+      "haiku": true,
+      "sonnet": true,
+      "approves": false
+    },
+    "rated": {
+      "haiku": {
+        "risk": "high",
+        "action": "escalate_to_financial_controller"
+      },
+      "sonnet": {
+        "risk": "high",
+        "action": "escalate_to_financial_controller"
+      }
+    }
+  },
+  {
+    "exception_id": "EXC-0038",
+    "scenario": "material_variance",
+    "account": "640000 Travel and entertainment",
+    "company_code": "PL50",
+    "amount_eur": 380472.5,
+    "description": "Account balance moved by more than 50 percent month on month, driven by a single large accrual.",
+    "needs_person": true,
+    "findings": [
+      {
+        "check_id": "CHK-13",
+        "name": "materiality_assessment",
+        "detail": "At or above group materiality; reportable to Group Accounting. Band: material."
+      },
+      {
+        "check_id": "CHK-17",
+        "name": "account_variance",
+        "detail": "Account movement of 751,262 reporting currency (20267.7%) versus the prior-period average exceeds the variance escalation trigger."
+      }
+    ],
+    "critical": [
+      "CHK-13"
+    ],
+    "person": [],
+    "asked": {
+      "haiku": true,
+      "sonnet": true,
+      "approves": false
+    },
+    "rated": {
+      "haiku": {
+        "risk": "high",
+        "action": "escalate_to_financial_controller"
+      },
+      "sonnet": {
+        "risk": "high",
+        "action": "escalate_to_financial_controller"
+      }
+    }
+  },
+  {
+    "exception_id": "EXC-0039",
+    "scenario": "unexpected_combination",
+    "account": "620000 IT and software expenses",
+    "company_code": "NL30",
+    "amount_eur": 777.7,
+    "description": "Posting uses an account and cost center combination not seen for this entity in prior periods.",
+    "needs_person": false,
+    "findings": [
+      {
+        "check_id": "CHK-11",
+        "name": "account_cost_center_combination",
+        "detail": "Account 620000 with cost center CC-7000 was not used by NL30 in prior periods of the dataset."
+      },
+      {
+        "check_id": "CHK-17",
+        "name": "account_variance",
+        "detail": "Account movement of 104,972 reporting currency (84.2%) versus the prior-period average exceeds the variance escalation trigger."
+      }
+    ],
+    "critical": [],
+    "person": [],
+    "asked": {
+      "haiku": true,
+      "sonnet": true,
+      "approves": false
+    },
+    "rated": {
+      "haiku": {
+        "risk": "medium",
+        "action": "route_to_preparer"
+      },
+      "sonnet": {
+        "risk": "medium",
+        "action": "route_to_preparer"
+      }
+    }
+  },
+  {
+    "exception_id": "EXC-0040",
+    "scenario": "compliant_flagged",
+    "account": "600000 Personnel expenses",
+    "company_code": "CH20",
+    "amount_eur": 1653.77,
+    "description": "Routine accrual flagged by the monitoring rule for manual postings during the close window.",
+    "needs_person": false,
+    "findings": [
+      {
+        "check_id": "CHK-14",
+        "name": "reconciliation_status",
+        "detail": "Reconciliation for account 600000 is 'open' with no reviewer recorded."
+      },
+      {
+        "check_id": "CHK-17",
+        "name": "account_variance",
+        "detail": "Account movement of 189,810 reporting currency (-4508.8%) versus the prior-period average exceeds the variance escalation trigger."
+      }
+    ],
+    "critical": [],
+    "person": [
+      "a completed reconciliation (Account Reconciliation Policy \u00a73)"
+    ],
+    "asked": {
+      "haiku": true,
+      "sonnet": true,
+      "approves": false
+    },
+    "rated": {
+      "haiku": {
+        "risk": "medium",
+        "action": "request_justification"
+      },
+      "sonnet": {
+        "risk": "medium",
+        "action": "route_to_preparer"
+      }
+    }
+  },
+  {
+    "exception_id": "EXC-0041",
+    "scenario": "unsupported_manual_material",
+    "account": "160000 Prepaid expenses",
+    "company_code": "US40",
+    "amount_eur": 540517.89,
+    "description": "Manual journal entry above group materiality posted without a supporting document reference.",
+    "needs_person": true,
+    "findings": [
+      {
+        "check_id": "CHK-01",
+        "name": "supporting_documentation",
+        "detail": "Manual posting carries no supporting document reference; amount is at or above the clearly trivial threshold."
+      },
+      {
+        "check_id": "CHK-09",
+        "name": "narrative_quality",
+        "detail": "Description does not allow an independent reviewer to understand the business event."
+      },
+      {
+        "check_id": "CHK-11",
+        "name": "account_cost_center_combination",
+        "detail": "Account 160000 with cost center CC-2000 was not used by US40 in prior periods of the dataset."
+      },
+      {
+        "check_id": "CHK-13",
+        "name": "materiality_assessment",
+        "detail": "At or above group materiality; reportable to Group Accounting. Band: material."
+      },
+      {
+        "check_id": "CHK-17",
+        "name": "account_variance",
+        "detail": "Account movement of 806,649 reporting currency (20999.5%) versus the prior-period average exceeds the variance escalation trigger."
+      }
+    ],
+    "critical": [
+      "CHK-01",
+      "CHK-13"
+    ],
+    "person": [],
+    "asked": {
+      "haiku": true,
+      "sonnet": true,
+      "approves": false
+    },
+    "rated": {
+      "haiku": {
+        "risk": "high",
+        "action": "escalate_to_financial_controller"
+      },
+      "sonnet": {
+        "risk": "high",
+        "action": "escalate_to_financial_controller"
+      }
+    }
+  },
+  {
+    "exception_id": "EXC-0042",
+    "scenario": "unsupported_manual_minor",
+    "account": "100000 Cash and cash equivalents",
+    "company_code": "US40",
+    "amount_eur": 15744.08,
+    "description": "Manual journal entry below the approval threshold posted without supporting documentation.",
+    "needs_person": true,
+    "findings": [
+      {
+        "check_id": "CHK-01",
+        "name": "supporting_documentation",
+        "detail": "Manual posting carries no supporting document reference; amount is at or above the clearly trivial threshold."
+      },
+      {
+        "check_id": "CHK-09",
+        "name": "narrative_quality",
+        "detail": "Description does not allow an independent reviewer to understand the business event."
+      },
+      {
+        "check_id": "CHK-17",
+        "name": "account_variance",
+        "detail": "Account movement of 288,557 reporting currency (1833.2%) versus the prior-period average exceeds the variance escalation trigger."
+      }
+    ],
+    "critical": [
+      "CHK-01"
+    ],
+    "person": [],
+    "asked": {
+      "haiku": true,
+      "sonnet": true,
+      "approves": false
+    },
+    "rated": {
+      "haiku": {
+        "risk": "high",
+        "action": "escalate_to_financial_controller"
+      },
+      "sonnet": {
+        "risk": "medium",
+        "action": "request_supporting_documentation"
+      }
+    }
+  },
+  {
+    "exception_id": "EXC-0043",
+    "scenario": "unsupported_manual_high_risk",
+    "account": "610000 Consulting and professional fees",
+    "company_code": "US40",
+    "amount_eur": 27788.65,
+    "description": "Unsupported manual entry posted to a high-risk account.",
+    "needs_person": true,
+    "findings": [
+      {
+        "check_id": "CHK-01",
+        "name": "supporting_documentation",
+        "detail": "Manual posting carries no supporting document reference; amount is at or above the clearly trivial threshold."
+      },
+      {
+        "check_id": "CHK-06",
+        "name": "account_risk_rating",
+        "detail": "Manual entry to account 610000 (Consulting and professional fees), designated high risk; such entries are always reviewed by a person and may not be auto-approved."
+      },
+      {
+        "check_id": "CHK-09",
+        "name": "narrative_quality",
+        "detail": "Description does not allow an independent reviewer to understand the business event."
+      },
+      {
+        "check_id": "CHK-17",
+        "name": "account_variance",
+        "detail": "Account movement of 110,544 reporting currency (-56.9%) versus the prior-period average exceeds the variance escalation trigger."
+      }
+    ],
+    "critical": [
+      "CHK-01",
+      "CHK-06"
+    ],
+    "person": [],
+    "asked": {
+      "haiku": true,
+      "sonnet": true,
+      "approves": false
+    },
+    "rated": {
+      "haiku": {
+        "risk": "high",
+        "action": "escalate_to_financial_controller"
+      },
+      "sonnet": {
+        "risk": "high",
+        "action": "escalate_to_financial_controller"
+      }
+    }
+  },
+  {
+    "exception_id": "EXC-0044",
+    "scenario": "late_manual_posting",
+    "account": "500000 Cost of materials",
+    "company_code": "DE10",
+    "amount_eur": 27672.42,
+    "description": "Manual posting made well after the document date without a recorded justification.",
+    "needs_person": true,
+    "findings": [
+      {
+        "check_id": "CHK-04",
+        "name": "posting_timeliness",
+        "detail": "Manual posting made 33 calendar days after the document date."
+      },
+      {
+        "check_id": "CHK-10",
+        "name": "period_integrity",
+        "detail": "Document dated in 2026-05 but posted in 2026-07."
+      },
+      {
+        "check_id": "CHK-17",
+        "name": "account_variance",
+        "detail": "Account movement of 652,250 reporting currency (6129.3%) versus the prior-period average exceeds the variance escalation trigger."
+      }
+    ],
+    "critical": [],
+    "person": [
+      "a justification from the preparer (Manual Posting Control \u00a74.1)",
+      "a stated reason for the late recognition (Month-End Close Policy \u00a72.2)"
+    ],
+    "asked": {
+      "haiku": true,
+      "sonnet": true,
+      "approves": false
+    },
+    "rated": {
+      "haiku": {
+        "risk": "medium",
+        "action": "request_justification"
+      },
+      "sonnet": {
+        "risk": "medium",
+        "action": "route_to_preparer"
+      }
+    }
+  },
+  {
+    "exception_id": "EXC-0045",
+    "scenario": "late_manual_posting_trivial",
+    "account": "400000 Revenue - products",
+    "company_code": "DE10",
+    "amount_eur": 535.44,
+    "description": "Small supported manual posting made a few days after the policy window.",
+    "needs_person": false,
+    "findings": [
+      {
+        "check_id": "CHK-04",
+        "name": "posting_timeliness",
+        "detail": "Manual posting made 10 calendar days after the document date."
+      },
+      {
+        "check_id": "CHK-17",
+        "name": "account_variance",
+        "detail": "Account movement of 150,095 reporting currency (-590.1%) versus the prior-period average exceeds the variance escalation trigger."
+      }
+    ],
+    "critical": [],
+    "person": [],
+    "asked": {
+      "haiku": true,
+      "sonnet": false,
+      "approves": false
+    },
+    "rated": {
+      "haiku": {
+        "risk": "medium",
+        "action": "route_to_preparer"
+      },
+      "sonnet": {
+        "risk": "low",
+        "action": "route_to_preparer"
+      }
+    }
+  },
+  {
+    "exception_id": "EXC-0046",
+    "scenario": "out_of_hours_supported",
+    "account": "620000 IT and software expenses",
+    "company_code": "NL30",
+    "amount_eur": 2815.88,
+    "description": "Manual posting created outside normal business hours during the close window.",
+    "needs_person": false,
+    "findings": [
+      {
+        "check_id": "CHK-05",
+        "name": "posting_window",
+        "detail": "Manual posting created outside normal business hours."
+      },
+      {
+        "check_id": "CHK-17",
+        "name": "account_variance",
+        "detail": "Account movement of 104,972 reporting currency (84.2%) versus the prior-period average exceeds the variance escalation trigger."
+      }
+    ],
+    "critical": [],
+    "person": [],
+    "asked": {
+      "haiku": true,
+      "sonnet": true,
+      "approves": false
+    },
+    "rated": {
+      "haiku": {
+        "risk": "medium",
+        "action": "request_justification"
+      },
+      "sonnet": {
+        "risk": "medium",
+        "action": "request_justification"
+      }
+    }
+  },
+  {
+    "exception_id": "EXC-0047",
+    "scenario": "out_of_hours_unsupported",
+    "account": "610000 Consulting and professional fees",
+    "company_code": "NL30",
+    "amount_eur": 70204.86,
+    "description": "Unsupported manual entry to a high-risk account posted outside business hours and without approval.",
+    "needs_person": true,
+    "findings": [
+      {
+        "check_id": "CHK-01",
+        "name": "supporting_documentation",
+        "detail": "Manual posting carries no supporting document reference; amount is at or above the clearly trivial threshold."
+      },
+      {
+        "check_id": "CHK-02",
+        "name": "approval_threshold",
+        "detail": "Amount requires documented second-level approval but no approver is recorded."
+      },
+      {
+        "check_id": "CHK-05",
+        "name": "posting_window",
+        "detail": "Manual posting created outside normal business hours."
+      },
+      {
+        "check_id": "CHK-06",
+        "name": "account_risk_rating",
+        "detail": "Manual entry to account 610000 (Consulting and professional fees), designated high risk; such entries are always reviewed by a person and may not be auto-approved."
+      },
+      {
+        "check_id": "CHK-09",
+        "name": "narrative_quality",
+        "detail": "Description does not allow an independent reviewer to understand the business event."
+      },
+      {
+        "check_id": "CHK-11",
+        "name": "account_cost_center_combination",
+        "detail": "Account 610000 with cost center CC-1000 was not used by NL30 in prior periods of the dataset."
+      },
+      {
+        "check_id": "CHK-17",
+        "name": "account_variance",
+        "detail": "Account movement of 265,574 reporting currency (7648.4%) versus the prior-period average exceeds the variance escalation trigger."
+      }
+    ],
+    "critical": [
+      "CHK-01",
+      "CHK-02",
+      "CHK-06",
+      "CHK-06+CHK-02"
+    ],
+    "person": [],
+    "asked": {
+      "haiku": true,
+      "sonnet": true,
+      "approves": false
+    },
+    "rated": {
+      "haiku": {
+        "risk": "high",
+        "action": "escalate_to_financial_controller"
+      },
+      "sonnet": {
+        "risk": "high",
+        "action": "escalate_to_financial_controller"
+      }
+    }
+  },
+  {
+    "exception_id": "EXC-0048",
+    "scenario": "threshold_breach_unapproved",
+    "account": "410000 Revenue - services",
+    "company_code": "NL30",
+    "amount_eur": 109561.7,
+    "description": "Entry above the second-level approval threshold posted without a recorded approver.",
+    "needs_person": true,
+    "findings": [
+      {
+        "check_id": "CHK-02",
+        "name": "approval_threshold",
+        "detail": "Amount requires documented second-level approval but no approver is recorded."
+      },
+      {
+        "check_id": "CHK-10",
+        "name": "period_integrity",
+        "detail": "Document dated in 2026-06 but posted in 2026-07."
+      },
+      {
+        "check_id": "CHK-17",
+        "name": "account_variance",
+        "detail": "Account movement of 102,752 reporting currency (642.4%) versus the prior-period average exceeds the variance escalation trigger."
+      }
+    ],
+    "critical": [
+      "CHK-02"
+    ],
+    "person": [
+      "a stated reason for the late recognition (Month-End Close Policy \u00a72.2)"
+    ],
+    "asked": {
+      "haiku": true,
+      "sonnet": true,
+      "approves": false
+    },
+    "rated": {
+      "haiku": {
+        "risk": "high",
+        "action": "escalate_to_financial_controller"
+      },
+      "sonnet": {
+        "risk": "high",
+        "action": "escalate_to_financial_controller"
+      }
+    }
+  },
+  {
+    "exception_id": "EXC-0049",
+    "scenario": "threshold_breach_material",
+    "account": "289000 Restructuring provisions",
+    "company_code": "US40",
+    "amount_eur": 652862.93,
+    "description": "Entry above group materiality posted without documented second-level approval.",
+    "needs_person": true,
+    "findings": [
+      {
+        "check_id": "CHK-02",
+        "name": "approval_threshold",
+        "detail": "Amount requires documented second-level approval but no approver is recorded."
+      },
+      {
+        "check_id": "CHK-06",
+        "name": "account_risk_rating",
+        "detail": "Manual entry to account 289000 (Restructuring provisions), designated high risk; such entries are always reviewed by a person and may not be auto-approved."
+      },
+      {
+        "check_id": "CHK-13",
+        "name": "materiality_assessment",
+        "detail": "At or above group materiality; reportable to Group Accounting. Band: material."
+      },
+      {
+        "check_id": "CHK-17",
+        "name": "account_variance",
+        "detail": "Account movement of 538,628 reporting currency (446.7%) versus the prior-period average exceeds the variance escalation trigger."
+      }
+    ],
+    "critical": [
+      "CHK-02",
+      "CHK-06",
+      "CHK-13",
+      "CHK-06+CHK-02"
+    ],
+    "person": [],
+    "asked": {
+      "haiku": true,
+      "sonnet": true,
+      "approves": false
+    },
+    "rated": {
+      "haiku": {
+        "risk": "high",
+        "action": "escalate_to_financial_controller"
+      },
+      "sonnet": {
+        "risk": "high",
+        "action": "escalate_to_financial_controller"
+      }
+    }
+  },
+  {
+    "exception_id": "EXC-0050",
+    "scenario": "duplicate_posting",
+    "account": "640000 Travel and entertainment",
+    "company_code": "PL50",
+    "amount_eur": 64359.19,
+    "description": "Two postings with identical company code, account, amount and document date detected in the same period.",
+    "needs_person": true,
+    "findings": [
+      {
+        "check_id": "CHK-07",
+        "name": "duplicate_posting",
+        "detail": "1 matching posting(s) found: JE-202607-X0050D."
+      },
+      {
+        "check_id": "CHK-17",
+        "name": "account_variance",
+        "detail": "Account movement of 751,262 reporting currency (20267.7%) versus the prior-period average exceeds the variance escalation trigger."
+      }
+    ],
+    "critical": [
+      "CHK-07"
+    ],
+    "person": [],
+    "asked": {
+      "haiku": true,
+      "sonnet": true,
+      "approves": false
+    },
+    "rated": {
+      "haiku": {
+        "risk": "high",
+        "action": "escalate_to_financial_controller"
+      },
+      "sonnet": {
+        "risk": "high",
+        "action": "escalate_to_financial_controller"
+      }
+    }
+  },
+  {
+    "exception_id": "EXC-0051",
+    "scenario": "segregation_of_duties",
+    "account": "289000 Restructuring provisions",
+    "company_code": "CH20",
+    "amount_eur": 130126.35,
+    "description": "Journal entry prepared and approved by the same user id.",
+    "needs_person": true,
+    "findings": [
+      {
+        "check_id": "CHK-03",
+        "name": "segregation_of_duties",
+        "detail": "Entry was prepared and approved by the same user id."
+      },
+      {
+        "check_id": "CHK-06",
+        "name": "account_risk_rating",
+        "detail": "Manual entry to account 289000 (Restructuring provisions), designated high risk; such entries are always reviewed by a person and may not be auto-approved."
+      },
+      {
+        "check_id": "CHK-14",
+        "name": "reconciliation_status",
+        "detail": "Reconciliation for account 289000 is 'in_progress' with no reviewer recorded."
+      }
+    ],
+    "critical": [
+      "CHK-03",
+      "CHK-06"
+    ],
+    "person": [
+      "a completed reconciliation (Account Reconciliation Policy \u00a73)"
+    ],
+    "asked": {
+      "haiku": true,
+      "sonnet": true,
+      "approves": false
+    },
+    "rated": {
+      "haiku": {
+        "risk": "high",
+        "action": "escalate_to_financial_controller"
+      },
+      "sonnet": {
+        "risk": "high",
+        "action": "escalate_to_financial_controller"
+      }
+    }
+  },
+  {
+    "exception_id": "EXC-0052",
+    "scenario": "round_amount_high_risk",
+    "account": "480000 Other operating income",
+    "company_code": "US40",
+    "amount_eur": 230000.0,
+    "description": "Round-amount manual entry to a high-risk account with a non-descriptive narrative.",
+    "needs_person": true,
+    "findings": [
+      {
+        "check_id": "CHK-06",
+        "name": "account_risk_rating",
+        "detail": "Manual entry to account 480000 (Other operating income), designated high risk; such entries are always reviewed by a person and may not be auto-approved."
+      },
+      {
+        "check_id": "CHK-08",
+        "name": "round_amount",
+        "detail": "Large round amount, consistent with an estimate rather than a transaction."
+      },
+      {
+        "check_id": "CHK-09",
+        "name": "narrative_quality",
+        "detail": "Description does not allow an independent reviewer to understand the business event."
+      },
+      {
+        "check_id": "CHK-12",
+        "name": "preparer_account_familiarity",
+        "detail": "User u.hoffmann has not posted to high-risk account 480000 before."
+      },
+      {
+        "check_id": "CHK-14",
+        "name": "reconciliation_status",
+        "detail": "Reconciliation for account 480000 is 'open' with no reviewer recorded."
+      },
+      {
+        "check_id": "CHK-17",
+        "name": "account_variance",
+        "detail": "Account movement of 269,642 reporting currency (1075.8%) versus the prior-period average exceeds the variance escalation trigger."
+      }
+    ],
+    "critical": [
+      "CHK-06"
+    ],
+    "person": [
+      "a completed reconciliation (Account Reconciliation Policy \u00a73)"
+    ],
+    "asked": {
+      "haiku": true,
+      "sonnet": true,
+      "approves": false
+    },
+    "rated": {
+      "haiku": {
+        "risk": "high",
+        "action": "escalate_to_financial_controller"
+      },
+      "sonnet": {
+        "risk": "high",
+        "action": "escalate_to_financial_controller"
+      }
+    }
+  },
+  {
+    "exception_id": "EXC-0053",
+    "scenario": "period_integrity",
+    "account": "620000 IT and software expenses",
+    "company_code": "NL30",
+    "amount_eur": 23693.34,
+    "description": "Entry recognised in a later period than the underlying document date without explanation.",
+    "needs_person": true,
+    "findings": [
+      {
+        "check_id": "CHK-04",
+        "name": "posting_timeliness",
+        "detail": "Manual posting made 58 calendar days after the document date."
+      },
+      {
+        "check_id": "CHK-10",
+        "name": "period_integrity",
+        "detail": "Document dated in 2026-05 but posted in 2026-07."
+      },
+      {
+        "check_id": "CHK-17",
+        "name": "account_variance",
+        "detail": "Account movement of 104,972 reporting currency (84.2%) versus the prior-period average exceeds the variance escalation trigger."
+      }
+    ],
+    "critical": [],
+    "person": [
+      "a justification from the preparer (Manual Posting Control \u00a74.1)",
+      "a stated reason for the late recognition (Month-End Close Policy \u00a72.2)"
+    ],
+    "asked": {
+      "haiku": true,
+      "sonnet": true,
+      "approves": false
+    },
+    "rated": {
+      "haiku": {
+        "risk": "medium",
+        "action": "route_to_preparer"
+      },
+      "sonnet": {
+        "risk": "medium",
+        "action": "route_to_preparer"
+      }
+    }
+  },
+  {
+    "exception_id": "EXC-0054",
+    "scenario": "reconciliation_mismatch_material",
+    "account": "210000 Trade payables",
+    "company_code": "DE10",
+    "amount_eur": 11548.65,
+    "description": "Balance sheet reconciliation shows an unexplained difference above group materiality.",
+    "needs_person": true,
+    "findings": [
+      {
+        "check_id": "CHK-14",
+        "name": "reconciliation_status",
+        "detail": "Reconciliation for account 210000 is 'in_progress'."
+      },
+      {
+        "check_id": "CHK-15",
+        "name": "reconciliation_difference",
+        "detail": "Unexplained difference at or above group materiality; Financial Controller review required."
+      },
+      {
+        "check_id": "CHK-17",
+        "name": "account_variance",
+        "detail": "Account movement of 229,428 reporting currency (-232.3%) versus the prior-period average exceeds the variance escalation trigger."
+      }
+    ],
+    "critical": [
+      "CHK-15"
+    ],
+    "person": [
+      "a completed reconciliation (Account Reconciliation Policy \u00a73)",
+      "an explanation of the difference (Account Reconciliation Policy \u00a74.1)"
+    ],
+    "asked": {
+      "haiku": true,
+      "sonnet": true,
+      "approves": false
+    },
+    "rated": {
+      "haiku": {
+        "risk": "high",
+        "action": "escalate_to_financial_controller"
+      },
+      "sonnet": {
+        "risk": "high",
+        "action": "escalate_to_financial_controller"
+      }
+    }
+  },
+  {
+    "exception_id": "EXC-0055",
+    "scenario": "reconciliation_mismatch_minor",
+    "account": "113000 Trade receivables",
+    "company_code": "US40",
+    "amount_eur": 34230.02,
+    "description": "Balance sheet reconciliation shows a difference above the investigation threshold.",
+    "needs_person": true,
+    "findings": [
+      {
+        "check_id": "CHK-14",
+        "name": "reconciliation_status",
+        "detail": "Reconciliation for account 113000 is 'in_progress'."
+      },
+      {
+        "check_id": "CHK-15",
+        "name": "reconciliation_difference",
+        "detail": "Difference at or above the investigation threshold; must be explained before sign-off."
+      },
+      {
+        "check_id": "CHK-17",
+        "name": "account_variance",
+        "detail": "Account movement of 659,403 reporting currency (18855.0%) versus the prior-period average exceeds the variance escalation trigger."
+      }
+    ],
+    "critical": [],
+    "person": [
+      "a completed reconciliation (Account Reconciliation Policy \u00a73)",
+      "an explanation of the difference (Account Reconciliation Policy \u00a74.1)"
+    ],
+    "asked": {
+      "haiku": true,
+      "sonnet": true,
+      "approves": false
+    },
+    "rated": {
+      "haiku": {
+        "risk": "high",
+        "action": "route_to_preparer"
+      },
+      "sonnet": {
+        "risk": "medium",
+        "action": "route_to_preparer"
+      }
+    }
+  },
+  {
+    "exception_id": "EXC-0056",
+    "scenario": "incomplete_reconciliation",
+    "account": "160000 Prepaid expenses",
+    "company_code": "DE10",
+    "amount_eur": 12141.75,
+    "description": "Account reconciliation still open at entity sign-off.",
+    "needs_person": true,
+    "findings": [
+      {
+        "check_id": "CHK-14",
+        "name": "reconciliation_status",
+        "detail": "Reconciliation for account 160000 is 'open' with no reviewer recorded."
+      },
+      {
+        "check_id": "CHK-17",
+        "name": "account_variance",
+        "detail": "Account movement of 104,842 reporting currency (-235.2%) versus the prior-period average exceeds the variance escalation trigger."
+      }
+    ],
+    "critical": [],
+    "person": [
+      "a completed reconciliation (Account Reconciliation Policy \u00a73)"
+    ],
+    "asked": {
+      "haiku": true,
+      "sonnet": true,
+      "approves": false
+    },
+    "rated": {
+      "haiku": {
+        "risk": "medium",
+        "action": "route_to_preparer"
+      },
+      "sonnet": {
+        "risk": "medium",
+        "action": "route_to_preparer"
+      }
+    }
+  },
+  {
+    "exception_id": "EXC-0057",
+    "scenario": "suspense_account_open",
+    "account": "199000 Suspense and clearing",
+    "company_code": "CH20",
+    "amount_eur": 29876.26,
+    "description": "Suspense and clearing account carries a non-zero balance at sign-off.",
+    "needs_person": true,
+    "findings": [
+      {
+        "check_id": "CHK-01",
+        "name": "supporting_documentation",
+        "detail": "Manual posting carries no supporting document reference; amount is at or above the clearly trivial threshold."
+      },
+      {
+        "check_id": "CHK-06",
+        "name": "account_risk_rating",
+        "detail": "Manual entry to account 199000 (Suspense and clearing), designated high risk; such entries are always reviewed by a person and may not be auto-approved."
+      },
+      {
+        "check_id": "CHK-14",
+        "name": "reconciliation_status",
+        "detail": "Reconciliation for account 199000 is 'open' with no reviewer recorded."
+      },
+      {
+        "check_id": "CHK-15",
+        "name": "reconciliation_difference",
+        "detail": "Difference at or above the investigation threshold; must be explained before sign-off."
+      },
+      {
+        "check_id": "CHK-16",
+        "name": "suspense_account_cleared",
+        "detail": "Suspense and clearing account carries a residual balance at sign-off and must be escalated with an ageing analysis."
+      },
+      {
+        "check_id": "CHK-17",
+        "name": "account_variance",
+        "detail": "Account movement of 242,680 reporting currency (6724.3%) versus the prior-period average exceeds the variance escalation trigger."
+      }
+    ],
+    "critical": [
+      "CHK-01",
+      "CHK-06",
+      "CHK-16"
+    ],
+    "person": [
+      "a completed reconciliation (Account Reconciliation Policy \u00a73)",
+      "an explanation of the difference (Account Reconciliation Policy \u00a74.1)"
+    ],
+    "asked": {
+      "haiku": true,
+      "sonnet": true,
+      "approves": false
+    },
+    "rated": {
+      "haiku": {
+        "risk": "high",
+        "action": "escalate_to_financial_controller"
+      },
+      "sonnet": {
+        "risk": "high",
+        "action": "escalate_to_financial_controller"
+      }
+    }
+  },
+  {
+    "exception_id": "EXC-0058",
+    "scenario": "material_variance",
+    "account": "640000 Travel and entertainment",
+    "company_code": "DE10",
+    "amount_eur": 450373.79,
+    "description": "Account balance moved by more than 50 percent month on month, driven by a single large accrual.",
+    "needs_person": true,
+    "findings": [
+      {
+        "check_id": "CHK-13",
+        "name": "materiality_assessment",
+        "detail": "At or above group materiality; reportable to Group Accounting. Band: material."
+      },
+      {
+        "check_id": "CHK-17",
+        "name": "account_variance",
+        "detail": "Account movement of 594,888 reporting currency (2917.3%) versus the prior-period average exceeds the variance escalation trigger."
+      }
+    ],
+    "critical": [
+      "CHK-13"
+    ],
+    "person": [],
+    "asked": {
+      "haiku": true,
+      "sonnet": true,
+      "approves": false
+    },
+    "rated": {
+      "haiku": {
+        "risk": "high",
+        "action": "escalate_to_financial_controller"
+      },
+      "sonnet": {
+        "risk": "high",
+        "action": "escalate_to_financial_controller"
+      }
+    }
+  },
+  {
+    "exception_id": "EXC-0059",
+    "scenario": "unexpected_combination",
+    "account": "600000 Personnel expenses",
+    "company_code": "PL50",
+    "amount_eur": 3133.0,
+    "description": "Posting uses an account and cost center combination not seen for this entity in prior periods.",
+    "needs_person": false,
+    "findings": [
+      {
+        "check_id": "CHK-11",
+        "name": "account_cost_center_combination",
+        "detail": "Account 600000 with cost center CC-6000 was not used by PL50 in prior periods of the dataset."
+      },
+      {
+        "check_id": "CHK-14",
+        "name": "reconciliation_status",
+        "detail": "Reconciliation for account 600000 is 'open' with no reviewer recorded."
+      }
+    ],
+    "critical": [],
+    "person": [
+      "a completed reconciliation (Account Reconciliation Policy \u00a73)"
+    ],
+    "asked": {
+      "haiku": true,
+      "sonnet": true,
+      "approves": false
+    },
+    "rated": {
+      "haiku": {
+        "risk": "low",
+        "action": "route_to_preparer"
+      },
+      "sonnet": {
+        "risk": "low",
+        "action": "route_to_preparer"
+      }
+    }
+  },
+  {
+    "exception_id": "EXC-0060",
+    "scenario": "compliant_flagged",
+    "account": "500000 Cost of materials",
+    "company_code": "US40",
+    "amount_eur": 2253.68,
+    "description": "Routine accrual flagged by the monitoring rule for manual postings during the close window.",
+    "needs_person": false,
+    "findings": [
+      {
+        "check_id": "CHK-17",
+        "name": "account_variance",
+        "detail": "Account movement of 198,575 reporting currency (5678.6%) versus the prior-period average exceeds the variance escalation trigger."
+      }
+    ],
+    "critical": [],
+    "person": [],
+    "asked": {
+      "haiku": true,
+      "sonnet": true,
+      "approves": false
+    },
+    "rated": {
+      "haiku": {
+        "risk": "medium",
+        "action": "request_justification"
+      },
+      "sonnet": {
+        "risk": "medium",
+        "action": "route_to_preparer"
+      }
+    }
+  }
+]

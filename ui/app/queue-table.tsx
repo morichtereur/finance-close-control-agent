@@ -116,6 +116,11 @@ export function QueueTable({ rows }: { rows: QueueRow[] }) {
         ))}
       </div>
 
+      <p className="note" style={{ marginBottom: "var(--s4)" }}>
+        Escalate means a person investigates. Propose and approve means the system says what it
+        would do and a person decides. Auto clear means nobody has to look.
+      </p>
+
       <div className="filters">
         <span className="filter-label">Tier</span>
         {TIERS.map((tier) => (

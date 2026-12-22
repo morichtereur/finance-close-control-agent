@@ -298,3 +298,21 @@ export interface Evaluation {
   exact_agreement: number;
   settings_snapshot: Record<string, number>;
 }
+
+export type CloseModel = "approves" | "haiku" | "sonnet";
+
+/** One close exception, written by `python -m fcca.close.export_ui`. */
+export interface CloseCase {
+  exception_id: string;
+  scenario: string;
+  account: string;
+  company_code: string;
+  amount_eur: number;
+  description: string;
+  needs_person: boolean;
+  findings: { check_id: string; name: string; detail: string }[];
+  critical: string[];
+  person: string[];
+  asked: Record<CloseModel, boolean>;
+  rated: Record<"haiku" | "sonnet", { risk: string; action: string }>;
+}

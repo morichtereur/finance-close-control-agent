@@ -4,7 +4,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
-import type { Evaluation, InvoiceDetail, QueueRow } from "./types";
+import type { CloseCase, Evaluation, InvoiceDetail, QueueRow } from "./types";
 
 const DATA_DIR = path.join(process.cwd(), "data");
 
@@ -14,6 +14,10 @@ function readJson<T>(...segments: string[]): T {
 
 export function queue(): QueueRow[] {
   return readJson<QueueRow[]>("queue.json");
+}
+
+export function closeCases(): CloseCase[] {
+  return readJson<CloseCase[]>("close.json");
 }
 
 export function evaluation(): Evaluation {

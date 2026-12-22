@@ -129,5 +129,6 @@ escalated items accept and reject are disabled, because that tier means investig
 
 ```bash
 fcca i2p-export --out ui/data
+fcca close-export
 cd ui && npm install && npm run build     # static export in ui/out, deployable to Vercel
 ```

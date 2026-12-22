@@ -8,6 +8,7 @@
     fcca i2p-run --invoice INV-00001
     fcca i2p-evaluate --provider mock
     fcca i2p-export --out ui/data
+    fcca close-export
     fcca worst-case
     fcca audit --exception EXC-0042
     fcca review --exception EXC-0042 --action approved --reviewer u.klein
@@ -42,6 +43,7 @@ SUBCOMMANDS = {
     "i2p-run": "fcca.i2p.run_invoice",
     "i2p-evaluate": "fcca.i2p.evaluate",
     "i2p-export": "fcca.i2p.export_ui",
+    "close-export": "fcca.close.export_ui",
     "worst-case": "fcca.worst_case",
 }
 
