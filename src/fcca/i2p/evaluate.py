@@ -139,7 +139,7 @@ def main(argv: list[str] | None = None) -> int:
         prog="fcca i2p-evaluate",
         description="Score the invoice-to-pay pipeline against the labelled dataset.",
     )
-    parser.add_argument("--provider", default=None, help="mock | bedrock | vertex")
+    parser.add_argument("--provider", default=None, help="mock | bedrock | databricks | vertex")
     parser.add_argument("--model", default=None, help="Override the configured model id.")
     parser.add_argument("--limit", type=int, default=None, help="Score only the first N invoices.")
     parser.add_argument("--quiet", action="store_true")

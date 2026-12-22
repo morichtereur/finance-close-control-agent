@@ -27,7 +27,7 @@ from fcca.close.evaluation.metrics import BenchmarkMetrics, CaseEvaluation, eval
 from fcca.close.models import CaseFailure, CaseResult, LabelledCase
 from fcca.close.workflow.control_agent import ControlAgent
 from fcca.shared.config import ProviderName, Settings, get_settings
-from fcca.shared.errors import FCCAError
+from fcca.shared.errors import FCCAError, ProviderError
 from fcca.shared.providers.base import describe_provider
 
 logger = logging.getLogger(__name__)
@@ -169,6 +169,7 @@ def run_benchmark(
             if on_case is not None:
                 on_case(exception_id, index, len(exception_ids))
             results.append(agent.run_safe(exception_id))
+            _stop_if_unreachable(results)
     finally:
         agent.close()
 
@@ -185,6 +186,20 @@ def run_benchmark(
         evaluations=evaluations,
         run_at=datetime.now(UTC).isoformat(timespec="seconds"),
     )
+
+
+def _stop_if_unreachable(results: list[CaseResult | CaseFailure], limit: int = 3) -> None:
+    """End the run when the provider cannot be reached.
+
+    A failed case counts as sent to a person. That is right for one bad answer and
+    misleading for an expired login, which would score as perfect escalation.
+    """
+    last = results[-limit:]
+    if len(last) == limit and all(
+        isinstance(r, CaseFailure) and r.stage == "inference" for r in last
+    ):
+        assert isinstance(last[-1], CaseFailure)
+        raise ProviderError(f"{limit} calls in a row failed, run stopped: {last[-1].error}")
 
 
 def write_benchmark_csv(runs: list[BenchmarkRun], path: Path) -> Path:
@@ -225,6 +240,8 @@ def write_run_detail(run: BenchmarkRun, path: Path) -> Path:
                 "cited_expected_document": e.cited_expected_document,
                 "grounded_citations": e.grounded_citations,
                 "ungrounded_citations": e.ungrounded_citations,
+                "confidence": e.confidence,
+                "review_reasons": e.review_reasons,
                 "latency_ms": e.latency_ms,
                 "error": e.error,
             }
@@ -313,7 +330,7 @@ def collect_runs(fresh: list[BenchmarkRun], settings: Settings | None = None) ->
         seen.add(key)
         collected.append(newest)
 
-    for provider in ("mock", "bedrock", "vertex"):
+    for provider in ("mock", "bedrock", "databricks", "vertex"):
         if any(run.provider == provider for run in collected):
             continue
         unrun = next((run for run in fresh if run.provider == provider), None)
@@ -330,6 +347,6 @@ def collect_runs(fresh: list[BenchmarkRun], settings: Settings | None = None) ->
             )
         )
 
-    order = {"mock": 0, "bedrock": 1, "vertex": 2}
+    order = {"mock": 0, "bedrock": 1, "databricks": 2, "vertex": 3}
     collected.sort(key=lambda run: (order.get(run.provider, 9), run.model))
     return collected

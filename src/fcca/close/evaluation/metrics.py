@@ -36,7 +36,7 @@ counts as a wrong risk rating and as an escalation (the gate forces one).
 from __future__ import annotations
 
 import statistics
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from pydantic import BaseModel, Field
 
@@ -67,6 +67,8 @@ class CaseEvaluation:
     output_tokens: int | None = None
     cost_usd: float | None = None
     error: str | None = None
+    confidence: float | None = None
+    review_reasons: list[str] = field(default_factory=list)
 
     @property
     def risk_correct(self) -> bool:
@@ -161,6 +163,8 @@ def evaluate_case(result: CaseResult | CaseFailure, label: LabelledCase) -> Case
         input_tokens=result.run.input_tokens,
         output_tokens=result.run.output_tokens,
         cost_usd=result.run.estimated_cost_usd,
+        confidence=result.decision.confidence,
+        review_reasons=result.gate.reasons,
     )
 
 

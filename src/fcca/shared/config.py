@@ -47,7 +47,7 @@ from pydantic_settings import (
     YamlConfigSettingsSource,
 )
 
-ProviderName = Literal["mock", "bedrock", "vertex"]
+ProviderName = Literal["mock", "bedrock", "databricks", "vertex"]
 StructuredOutputMode = Literal["json_schema_prompt", "native_tools"]
 
 #: Repository root (``src/fcca/shared/config.py`` -> ``shared`` -> ``fcca`` ->
@@ -295,6 +295,12 @@ class Settings(BaseSettings):
             "Any chat model id enabled in the target Bedrock account. The "
             "workflow does not depend on a specific model family."
         ),
+    )
+
+    # Databricks
+    databricks_model_name: str = Field(
+        default="databricks-gpt-oss-120b",
+        description="Any chat model served in the workspace.",
     )
 
     # Google Vertex AI
@@ -589,6 +595,8 @@ class Settings(BaseSettings):
         match provider:
             case "bedrock":
                 return self.bedrock_model_id
+            case "databricks":
+                return self.databricks_model_name
             case "vertex":
                 return self.vertex_model_name
             case "mock":

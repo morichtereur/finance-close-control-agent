@@ -22,7 +22,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--exception", required=True, help="Exception id, e.g. EXC-0042.")
     parser.add_argument(
         "--provider",
-        choices=["mock", "bedrock", "vertex"],
+        choices=["mock", "bedrock", "databricks", "vertex"],
         default=None,
         help="Model provider; defaults to LLM_PROVIDER.",
     )

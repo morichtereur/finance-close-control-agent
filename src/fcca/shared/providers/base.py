@@ -7,7 +7,7 @@ not a code change — and that claim is enforced by a test rather than asserted 
 a README.
 
 Cloud SDKs are imported lazily inside their adapters. Installing this package
-without the ``[bedrock]`` or ``[vertex]`` extras leaves the mock path fully
+without the ``[bedrock]``, ``[databricks]`` or ``[vertex]`` extras leaves the mock path fully
 functional, which is what keeps the repository free to run.
 """
 
@@ -46,6 +46,7 @@ class ProviderSpec:
 _REQUIRED_MODULE: dict[str, str] = {
     "mock": "fcca.shared.providers.mock",
     "bedrock": "langchain_aws",
+    "databricks": "databricks.sdk",
     "vertex": "langchain_google_vertexai",
 }
 
@@ -62,6 +63,12 @@ def _build_bedrock(settings: Settings, model_name: str, **kwargs: Any) -> BaseCh
     return build_bedrock_chat_model(settings, model_name, **kwargs)
 
 
+def _build_databricks(settings: Settings, model_name: str, **kwargs: Any) -> BaseChatModel:
+    from fcca.shared.providers.databricks import build_databricks_chat_model
+
+    return build_databricks_chat_model(settings, model_name, **kwargs)
+
+
 def _build_vertex(settings: Settings, model_name: str, **kwargs: Any) -> BaseChatModel:
     from fcca.shared.providers.vertex import build_vertex_chat_model
 
@@ -71,16 +78,21 @@ def _build_vertex(settings: Settings, model_name: str, **kwargs: Any) -> BaseCha
 _REGISTRY: dict[str, Callable[..., BaseChatModel]] = {
     "mock": _build_mock,
     "bedrock": _build_bedrock,
+    "databricks": _build_databricks,
     "vertex": _build_vertex,
 }
 
 
+def _importable(module: str) -> bool:
+    try:
+        return importlib.util.find_spec(module) is not None
+    except ModuleNotFoundError:  # the parent package of a dotted name is missing
+        return False
+
+
 def available_providers() -> dict[str, bool]:
     """Map provider name to whether its dependency is importable in this environment."""
-    return {
-        name: importlib.util.find_spec(module) is not None
-        for name, module in _REQUIRED_MODULE.items()
-    }
+    return {name: _importable(module) for name, module in _REQUIRED_MODULE.items()}
 
 
 def describe_provider(
@@ -96,7 +108,8 @@ def describe_provider(
     return ProviderSpec(
         provider=provider,
         model=model_name or settings.model_name_for(provider),
-        # Both cloud adapters expose tool calling; the deterministic stub does not.
+        # The LangChain adapters expose tool calling; the stub and the plain
+        # Databricks client do not.
         supports_native_structured_output=provider in {"bedrock", "vertex"},
         installed=available_providers()[provider],
         requires_credentials=provider != "mock",
@@ -112,7 +125,7 @@ def get_llm(
     """Return a chat model for ``provider``.
 
     Args:
-        provider: ``mock``, ``bedrock`` or ``vertex``. Defaults to ``LLM_PROVIDER``.
+        provider: ``mock``, ``bedrock``, ``databricks`` or ``vertex``. Defaults to ``LLM_PROVIDER``.
         model_name: Overrides the configured model id for that provider.
         settings: Settings override, mainly for tests.
         **kwargs: Passed through to the underlying integration.

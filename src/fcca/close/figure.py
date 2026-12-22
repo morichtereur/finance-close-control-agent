@@ -196,7 +196,7 @@ def _segments(line: str) -> list[tuple[int, str, str, bool]]:
     if stripped.startswith(("Exception ", "Risk ", "Deterministic controls", "Policy evidence")):
         return [(0, line.rstrip(), INK, True)]
 
-    if line.startswith(("bedrock:", "mock:", "vertex:")):
+    if line.startswith(("bedrock:", "databricks:", "mock:", "vertex:")):
         return [(0, line.rstrip(), MUTED, False)]
 
     if line.startswith(("Finding", "Action", "Rationale")):

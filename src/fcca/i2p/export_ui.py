@@ -180,7 +180,7 @@ def main(argv: list[str] | None = None) -> int:
         description="Export a resolved run as static JSON for the review interface.",
     )
     parser.add_argument("--out", default=DEFAULT_UI_DATA_DIR, help="Destination directory.")
-    parser.add_argument("--provider", default=None, help="mock | bedrock | vertex")
+    parser.add_argument("--provider", default=None, help="mock | bedrock | databricks | vertex")
     parser.add_argument("--quiet", action="store_true")
     args = parser.parse_args(argv)
 

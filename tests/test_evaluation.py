@@ -6,9 +6,12 @@ that only ever sees correct input is not evidence of anything.
 
 from __future__ import annotations
 
+import pytest
+
 from fcca.close.evaluation.benchmark import CSV_COLUMNS, NOT_RUN, BenchmarkRun, run_benchmark
 from fcca.close.evaluation.metrics import CaseEvaluation, aggregate
 from fcca.shared.config import Settings
+from fcca.shared.errors import ProviderError
 
 
 def _case(**overrides: object) -> CaseEvaluation:
@@ -114,3 +117,16 @@ def test_uncredentialed_cloud_provider_is_reported_as_not_run(settings: Settings
     assert run.status == "not_run"
     assert run.metrics is None
     assert run.note
+
+
+def test_a_run_stops_when_the_provider_is_unreachable(
+    settings: Settings, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """An expired login must not score as perfect escalation."""
+
+    def refuse(*args: object, **kwargs: object) -> None:
+        raise ConnectionError("login expired")
+
+    monkeypatch.setattr("fcca.shared.providers.mock.MockChatModel._generate", refuse)
+    with pytest.raises(ProviderError, match="login expired"):
+        run_benchmark("mock", settings=settings, with_audit=False)

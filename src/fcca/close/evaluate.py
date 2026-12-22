@@ -27,7 +27,7 @@ from fcca.shared.errors import FCCAError
 
 logger = logging.getLogger(__name__)
 
-ALL_PROVIDERS = ("mock", "bedrock", "vertex")
+ALL_PROVIDERS = ("mock", "bedrock", "databricks", "vertex")
 
 
 def main(argv: list[str] | None = None) -> int:

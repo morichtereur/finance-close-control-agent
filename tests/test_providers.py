@@ -7,6 +7,8 @@ sentence in a README.
 
 from __future__ import annotations
 
+from typing import Any
+
 import pytest
 from langchain_core.language_models import BaseChatModel
 
@@ -26,7 +28,7 @@ def test_unknown_provider_is_rejected(settings: Settings) -> None:
 
 
 def test_provider_can_be_described_without_credentials(settings: Settings) -> None:
-    for provider in ("mock", "bedrock", "vertex"):
+    for provider in ("mock", "bedrock", "databricks", "vertex"):
         spec = describe_provider(provider, settings=settings)  # type: ignore[arg-type]
         assert spec.model
         assert spec.requires_credentials == (provider != "mock")
@@ -61,6 +63,40 @@ def test_cloud_providers_fail_with_a_typed_error_when_unavailable(settings: Sett
     if available["vertex"]:
         with pytest.raises(ConfigurationError):
             get_llm("vertex", settings=without_project)
+
+
+class _Workspace:
+    """Stands in for the databricks-sdk client and records what it was sent."""
+
+    def __init__(self, content: object) -> None:
+        self.api_client = self
+        self.content = content
+        self.body: dict[str, Any] = {}
+
+    def do(self, method: str, path: str, body: dict[str, Any]) -> dict[str, Any]:
+        self.path, self.body = path, body
+        return {
+            "choices": [{"message": {"content": self.content}}],
+            "usage": {"prompt_tokens": 10, "completion_tokens": 5},
+        }
+
+
+@pytest.mark.parametrize(
+    "content",
+    ["ready", [{"type": "reasoning", "summary": []}, {"type": "text", "text": "ready"}]],
+)
+def test_databricks_reply_is_read_without_the_reasoning(content: object) -> None:
+    from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
+
+    from fcca.shared.providers.databricks import DatabricksChatModel
+
+    workspace = _Workspace(content)
+    llm = DatabricksChatModel(client=workspace, model_name="some-model")
+    reply = llm.invoke([SystemMessage("s"), HumanMessage("h"), AIMessage("a")])
+    assert reply.content == "ready"
+    assert reply.usage_metadata["input_tokens"] == 10
+    assert workspace.path == "/serving-endpoints/some-model/invocations"
+    assert [m["role"] for m in workspace.body["messages"]] == ["system", "user", "assistant"]
 
 
 def test_mock_provider_is_deterministic(settings: Settings) -> None:
