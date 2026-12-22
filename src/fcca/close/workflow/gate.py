@@ -89,7 +89,7 @@ def apply_gate(
             f"Recommended action '{decision.action_category}' requires a named person to act."
         )
 
-    if decision.requires_human_review and not reasons:
+    if decision.requires_human_review:
         reasons.append("Model requested human review.")
 
     requires_review = bool(reasons)

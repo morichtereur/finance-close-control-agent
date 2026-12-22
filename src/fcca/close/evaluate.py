@@ -83,6 +83,7 @@ def main(argv: list[str] | None = None) -> int:
                 run, settings.results_dir / f"{run_slug(run.provider, run.model)}.json"
             )
 
+    detailed = next((r for r in runs if r.metrics is not None), None)
     runs = collect_runs(runs, settings)
     csv_path = write_benchmark_csv(runs, settings.results_dir / "benchmark.csv")
 
@@ -91,7 +92,6 @@ def main(argv: list[str] | None = None) -> int:
     con.print()
     con.print(f"wrote {csv_path}", style="dim")
 
-    detailed = next((r for r in runs if r.metrics is not None), None)
     if detailed is not None and detailed.metrics is not None:
         _print_detail(detailed, con)
     return 0

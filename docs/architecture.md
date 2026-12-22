@@ -264,7 +264,7 @@ Not a roadmap. An honest list of what is missing, roughly in the order it would 
 
 ## 11. Testing strategy
 
-299 tests, all on the mock provider, no network access. Organised by the question each answers:
+301 tests, all on the mock provider, no network access. Organised by the question each answers:
 
 | File | Question |
 |---|---|

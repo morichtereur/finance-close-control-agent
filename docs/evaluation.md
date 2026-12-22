@@ -71,13 +71,15 @@ figure should not be read as a capability.
 ### Close
 
 60 labelled exceptions across 20 scenarios. Both Bedrock rows are real runs in eu-central-1 differing only in
-`BEDROCK_MODEL_ID`, with no code change between them.
+`BEDROCK_MODEL_ID`, with no code change between them. The Databricks row is a run on Databricks Free Edition. It is not
+billed there, so the cost uses the list price of $0.15 per million input tokens and $0.60 per million output tokens.
 
 | provider | model | cases | risk acc | esc prec | esc rec | cite acc | valid out | p50 | cost/case |
 |---|---|---|---|---|---|---|---|---|---|
 | mock | deterministic-stub-v1 | 60 | 1.00 | 1.00 | 1.00 | 0.95 | 1.00 | 0 ms | — |
 | bedrock | claude-haiku-4-5 (eu) | 60 | 0.70 | 0.81 | 1.00 | 0.98 | 1.00 | 4.9 s | $0.005 |
 | bedrock | claude-sonnet-4-5 (eu) | 60 | 0.87 | 0.86 | 1.00 | 0.97 | 1.00 | 8.7 s | $0.016 |
+| databricks | gpt-oss-120b | 60 | 0.80 | 0.81 | 1.00 | 0.97 | 1.00 | 3.7 s | $0.001 |
 | vertex | *(configurable)* | not_run | not_run | not_run | not_run | not_run | not_run | not_run | not_run |
 
 ### Three labels were wrong
@@ -114,11 +116,30 @@ permitted day, a recurring charge that resembles a duplicate. Each cites the pol
 asserts that no control check fires except the one the case is about. The first 60 are unchanged, so earlier runs stay
 comparable.
 
-**These 40 have been run on the mock only.** The live figures above cover the first 60.
+The table above covers the first 60, so that all models are compared on the same cases.
+
+### False alarms on clean cases
+
+The 40 clean cases were run live once, on gpt-oss-120b. It sent **9 of 40** to a person:
+
+| what happened | cases | which |
+|---|---|---|
+| said "no action" but cited no policy | 6 | two recurring charges, two accrual releases, one amount just under the approval threshold, one small round amount |
+| took a recurring charge for a duplicate | 3 | two rated high, one with confidence 0.78 |
+
+The first group is the price of a rule: a clearance without a policy citation is not accepted, however plausible it
+sounds. The model was right in all six, but could not show why. In one of them its confidence of 0.70 would have been
+too low as well.
+
+The second group is a wrong judgement. All five recurring charges in the set reached a person for one of the two
+reasons. The policy only suspects a duplicate if the document date matches as well, and here it differs.
+
+Nothing was tuned after this run. In 10 of the 40 cases the search did not return the policy the label names. All 10
+were cleared, so this did not cause false alarms, but it is the next thing to improve.
 
 ### The gate had a gap
 
-**Neither model missed an escalation**: recall is 1.00 on both, `fn = 0`. This page used to say that was because the
+**No model missed an escalation**: recall is 1.00 on all of them, `fn = 0`. This page used to say that was because the
 gate forces the review and never asks the model. For 12 of the 48 cases that was wrong.
 
 `python -m fcca.worst_case` replaces the model with one that clears everything: no finding, low risk, no action,
@@ -131,7 +152,7 @@ confidence 1.0, one valid citation. With that model the first version of the gat
 | `reconciliation_mismatch_minor` | 3 | unexplained difference below materiality, rated a warning |
 | `incomplete_reconciliation` | 3 | reconciliation still open, rated a warning |
 
-The gate only forced a review on critical findings. For these four, both live models asked for a person on their own,
+The gate only forced a review on critical findings. For these four, Haiku and Sonnet asked for a person on their own,
 so the recorded runs looked perfect and hid the gap.
 
 The policies already had the answer. Each of these findings requires something only a person can supply: a
@@ -158,7 +179,8 @@ account rather than the posting and would send every posting on a busy account t
 
 ### What does depend on the model
 
-Judgement. Haiku rates risk correctly on 70% of cases against Sonnet's 87%, while structured-output validity, citation grounding and escalation recall are identical,
+Judgement. Haiku rates risk correctly on 70% of cases, gpt-oss-120b on 80%, Sonnet on 87%, while structured-output
+validity, citation grounding and escalation recall are identical,
 because those are code.
 
 Sonnet was run twice at temperature 0 and **one case of sixty changed** — escalation precision moved 0.873 to
