@@ -1170,3 +1170,250 @@ tbody .row-detail:hover > td {
     font-size: 24px;
   }
 }
+
+/* -------------------------------------------- would you pay this invoice? */
+
+/* This page is for someone who has never seen an invoice queue, so it is set
+   larger than the rest and shows the invoice as a sheet of paper. */
+.intro .intro-more {
+  margin-top: var(--s2);
+}
+
+.play {
+  max-width: 1040px;
+  margin: 0 auto;
+  font-size: 16px;
+}
+
+.play h1 {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.play h1:focus,
+.play h2:focus {
+  outline: none;
+}
+
+.play p {
+  max-width: 66ch;
+  margin: var(--s3) 0 0;
+}
+
+.play-head .play-count {
+  margin-top: var(--s5);
+  font-weight: 600;
+}
+
+.play-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: var(--s7);
+  align-items: start;
+  margin-top: var(--s3);
+}
+
+.paper {
+  padding: var(--s5) var(--s5) var(--s6);
+  border: 1px solid var(--rule-strong);
+  background: var(--paper);
+}
+
+.paper-top {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s4);
+  margin-bottom: var(--s5);
+  padding-bottom: var(--s3);
+  border-bottom: 2px solid var(--ink);
+  font-size: 18px;
+}
+
+.facts,
+.sums {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: 6px var(--s3);
+  margin: 0;
+}
+
+.facts .pair {
+  display: contents;
+}
+
+.facts dt,
+.sums dt {
+  color: var(--ink-3);
+}
+
+.facts dd,
+.sums dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.sums {
+  margin-top: var(--s5);
+  padding-top: var(--s3);
+  border-top: 1px solid var(--rule);
+}
+
+.sums dd {
+  text-align: right;
+}
+
+.sums dt:last-of-type,
+.sums dd:last-of-type {
+  color: var(--ink);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.play .paper-bank {
+  margin-top: var(--s5);
+  color: var(--ink-3);
+}
+
+.paper-bank span {
+  color: var(--ink);
+}
+
+.play .paper-note {
+  margin-top: var(--s2);
+}
+
+.known h2 {
+  margin: var(--s5) 0 var(--s2);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.known h2:first-child {
+  margin-top: 0;
+}
+
+.play-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s3) var(--s5);
+  margin-top: var(--s6);
+}
+
+.play-actions a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+button.play-main {
+  padding: 12px 22px;
+  border-color: var(--ink);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+button.play-next {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.reveal {
+  margin-top: var(--s6);
+  padding-top: var(--s4);
+  border-top: 2px solid var(--ink);
+}
+
+.reveal h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.others {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s5) var(--s7);
+  margin: var(--s5) 0 0;
+}
+
+.others dt {
+  color: var(--ink-3);
+}
+
+.others dd {
+  margin: 2px 0 0;
+}
+
+.play .bad {
+  color: var(--signal);
+}
+
+.score {
+  margin: var(--s5) 0 var(--s5);
+  font-size: 16px;
+}
+
+.score thead th,
+.score thead td {
+  position: static;
+  padding: var(--s2) var(--s3);
+  border-bottom: 2px solid var(--ink);
+  font-size: 14px;
+  letter-spacing: 0;
+  text-transform: none;
+  text-align: right;
+}
+
+.score tbody th,
+.score tbody td {
+  padding: 10px var(--s3);
+  border-bottom: 1px solid var(--rule);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.score tbody th {
+  padding-left: 0;
+  font-weight: 600;
+  text-align: left;
+}
+
+@media (max-width: 760px) {
+  .play h1 {
+    font-size: 26px;
+  }
+
+  .play-grid,
+  .others {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s5);
+  }
+
+  .paper {
+    padding: var(--s4);
+  }
+
+  .play-actions button {
+    width: 100%;
+  }
+
+  .score {
+    font-size: 14px;
+  }
+
+  .score thead th,
+  .score tbody th,
+  .score tbody td {
+    padding-inline: var(--s2);
+  }
+
+  .score thead th {
+    font-size: 12px;
+    white-space: normal;
+  }
+}

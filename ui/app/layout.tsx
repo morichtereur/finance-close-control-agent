@@ -45,6 +45,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             Finance control agent
           </Link>
           <nav>
+            <Link href="/play/">Try it</Link>
             <Link href="/">Invoices</Link>
             <Link href="/close/">Month-end close</Link>
             <Link href="/evaluation/">Evaluation</Link>

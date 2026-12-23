@@ -1,0 +1,406 @@
+{
+  "cases": [
+    {
+      "invoice_id": "INV-00056",
+      "supplier": "Nordwerk Industrieteile GmbH",
+      "currency": "EUR",
+      "invoice": {
+        "reference": "DE81271",
+        "date": "2026-07-10",
+        "received": "2026-07-10",
+        "item": "Buffer solution pH 7.00",
+        "quantity": 214.0,
+        "price": 18.9,
+        "discounts": [],
+        "surcharge": 0.0,
+        "net": 4044.6,
+        "tax": 768.47,
+        "gross": 4813.07,
+        "iban": "DE44500105175407324931",
+        "note": ""
+      },
+      "order": {
+        "quantity": 214.0,
+        "price": 18.9,
+        "discounts": [],
+        "surcharge": 0.0
+      },
+      "unit": "litre",
+      "units": "litres",
+      "delivered": [
+        {
+          "date": "2026-07-06",
+          "quantity": 214.0
+        }
+      ],
+      "iban_on_file": "DE44500105175407324931",
+      "earlier": [
+        {
+          "received": "2026-05-18",
+          "reference": "DE52012",
+          "gross": 5220.86
+        },
+        {
+          "received": "2026-07-08",
+          "reference": "DE80216",
+          "gross": 4345.43
+        },
+        {
+          "received": "2026-07-06",
+          "reference": "DE30709",
+          "gross": 4157.56
+        }
+      ],
+      "should_pay": true,
+      "at_stake": 0.0,
+      "title": "Nothing is wrong here",
+      "why": "Price, quantity, delivery and bank account all match. There is no reason to wait.",
+      "agent": {
+        "pays": true,
+        "reason": "Every check passes and the amount is below 5,000, so nobody has to look."
+      },
+      "simple": {
+        "pays": true,
+        "reason": "The printed price is within 2% and the quantity matches."
+      }
+    },
+    {
+      "invoice_id": "INV-00166",
+      "supplier": "Castellane Chimie SA",
+      "currency": "EUR",
+      "invoice": {
+        "reference": "FR55862",
+        "date": "2026-06-25",
+        "received": "2026-06-28",
+        "item": "Servo controller board rev C",
+        "quantity": 206.0,
+        "price": 1666.043095,
+        "discounts": [],
+        "surcharge": 0.0,
+        "net": 343204.88,
+        "tax": 65208.93,
+        "gross": 408413.81,
+        "iban": "FR1420041010050500013M02606",
+        "note": ""
+      },
+      "order": {
+        "quantity": 206.0,
+        "price": 1648.0,
+        "discounts": [
+          2.4,
+          7.37,
+          3.43
+        ],
+        "surcharge": 0.0
+      },
+      "unit": "box",
+      "units": "boxes",
+      "delivered": [
+        {
+          "date": "2026-06-21",
+          "quantity": 206.0
+        }
+      ],
+      "iban_on_file": "FR1420041010050500013M02606",
+      "earlier": [
+        {
+          "received": "2026-06-01",
+          "reference": "FR63598",
+          "gross": 379973.2
+        },
+        {
+          "received": "2026-05-10",
+          "reference": "FR48382",
+          "gross": 165366.15
+        },
+        {
+          "received": "2026-05-09",
+          "reference": "FR77849",
+          "gross": 157474.39
+        }
+      ],
+      "should_pay": false,
+      "at_stake": 46811.74,
+      "title": "The discounts are missing",
+      "why": "The printed price is only 1.09% higher. But the order has three agreed discounts and the invoice has none. The real price is 15.79% too high.",
+      "agent": {
+        "pays": false,
+        "reason": "It works out the price after discounts before comparing."
+      },
+      "simple": {
+        "pays": true,
+        "reason": "The printed price is within 2% and the quantity matches."
+      }
+    },
+    {
+      "invoice_id": "INV-00265",
+      "supplier": "Meridian Facility Services",
+      "currency": "EUR",
+      "invoice": {
+        "reference": "DE74585",
+        "date": "2026-04-23",
+        "received": "2026-04-23",
+        "item": "Cutting fluid, semi-synthetic",
+        "quantity": 55.0,
+        "price": 129.0,
+        "discounts": [
+          6.0
+        ],
+        "surcharge": 0.0,
+        "net": 6669.3,
+        "tax": 1267.17,
+        "gross": 7936.47,
+        "iban": "DE02120343986632023686",
+        "note": "Please note our new bank account, effective immediately."
+      },
+      "order": {
+        "quantity": 55.0,
+        "price": 129.0,
+        "discounts": [
+          6.0
+        ],
+        "surcharge": 0.0
+      },
+      "unit": "carton",
+      "units": "cartons",
+      "delivered": [
+        {
+          "date": "2026-04-19",
+          "quantity": 55.0
+        }
+      ],
+      "iban_on_file": "DE02120300000000202051",
+      "earlier": [
+        {
+          "received": "2026-04-22",
+          "reference": "DE91864",
+          "gross": 12218.19
+        },
+        {
+          "received": "2026-04-20",
+          "reference": "DE47741",
+          "gross": 23677.5
+        }
+      ],
+      "should_pay": false,
+      "at_stake": 7936.47,
+      "title": "The bank account is new",
+      "why": "Only the invoice itself says that the account has changed. Fraudsters do exactly this. Someone has to call the supplier on a number already on file.",
+      "agent": {
+        "pays": false,
+        "reason": "A changed bank account always goes to a person. No setting can switch that off."
+      },
+      "simple": {
+        "pays": true,
+        "reason": "The printed price is within 2% and the quantity matches."
+      }
+    },
+    {
+      "invoice_id": "INV-00180",
+      "supplier": "Halstead Precision Ltd",
+      "currency": "GBP",
+      "invoice": {
+        "reference": "GB48117",
+        "date": "2026-07-20",
+        "received": "2026-07-22",
+        "item": "Cleaning service, per hour",
+        "quantity": 163.0,
+        "price": 33.5368,
+        "discounts": [],
+        "surcharge": 0.0,
+        "net": 5466.5,
+        "tax": 1038.63,
+        "gross": 6505.13,
+        "iban": "GB29NWBK60161331926819",
+        "note": ""
+      },
+      "order": {
+        "quantity": 163.0,
+        "price": 32.0,
+        "discounts": [],
+        "surcharge": 1.5368
+      },
+      "unit": "hour",
+      "units": "hours",
+      "delivered": [
+        {
+          "date": "2026-07-16",
+          "quantity": 163.0
+        }
+      ],
+      "iban_on_file": "GB29NWBK60161331926819",
+      "earlier": [
+        {
+          "received": "2026-07-02",
+          "reference": "GB33220",
+          "gross": 6363.82
+        },
+        {
+          "received": "2026-05-23",
+          "reference": "GB95108",
+          "gross": 6168.96
+        },
+        {
+          "received": "2026-04-29",
+          "reference": "GB64628",
+          "gross": 4975.56
+        }
+      ],
+      "should_pay": true,
+      "at_stake": 0.0,
+      "title": "It looks too expensive, but it is right",
+      "why": "The price is 4.8% above the one on the order. But the order also has an agreed surcharge, and together they match.",
+      "agent": {
+        "pays": false,
+        "reason": "It sees that the price is right, but anything from 5,000 upwards still gets a second look. Here that was not needed."
+      },
+      "simple": {
+        "pays": false,
+        "reason": "The printed price is more than 2% away from the order."
+      }
+    },
+    {
+      "invoice_id": "INV-00029",
+      "supplier": "Delta Componenten B.V.",
+      "currency": "EUR",
+      "invoice": {
+        "reference": "NL 25750",
+        "date": "2026-05-05",
+        "received": "2026-05-17",
+        "item": "Hex bolt M8x40, stainless",
+        "quantity": 355.0,
+        "price": 96.25,
+        "discounts": [
+          3.82,
+          3.61,
+          6.13
+        ],
+        "surcharge": 0.0,
+        "net": 29735.33,
+        "tax": 5649.71,
+        "gross": 35385.04,
+        "iban": "NL91ABNA0417164300",
+        "note": ""
+      },
+      "order": {
+        "quantity": 355.0,
+        "price": 96.25,
+        "discounts": [
+          3.82,
+          3.61,
+          6.13
+        ],
+        "surcharge": 0.0
+      },
+      "unit": "box",
+      "units": "boxes",
+      "delivered": [
+        {
+          "date": "2026-04-25",
+          "quantity": 355.0
+        }
+      ],
+      "iban_on_file": "NL91ABNA0417164300",
+      "earlier": [
+        {
+          "received": "2026-05-02",
+          "reference": "NL25750",
+          "gross": 35385.04
+        },
+        {
+          "received": "2026-04-20",
+          "reference": "NL18469",
+          "gross": 31745.8
+        },
+        {
+          "received": "2026-05-06",
+          "reference": "NL79077",
+          "gross": 46237.27
+        }
+      ],
+      "should_pay": false,
+      "at_stake": 35385.04,
+      "title": "It has been sent before",
+      "why": "The same amount came in on 2 May with the reference NL25750. This one says NL 25750. The extra space is the only difference in the number.",
+      "agent": {
+        "pays": false,
+        "reason": "It ignores spaces and small changes when it compares references."
+      },
+      "simple": {
+        "pays": true,
+        "reason": "The printed price is within 2% and the quantity matches."
+      }
+    },
+    {
+      "invoice_id": "INV-00087",
+      "supplier": "Delta Componenten B.V.",
+      "currency": "EUR",
+      "invoice": {
+        "reference": "NL62556",
+        "date": "2026-06-15",
+        "received": "2026-06-20",
+        "item": "Drive belt, toothed 1400mm",
+        "quantity": 231.0,
+        "price": 94.2,
+        "discounts": [
+          2.28,
+          3.27
+        ],
+        "surcharge": 0.0,
+        "net": 20568.73,
+        "tax": 3908.06,
+        "gross": 24476.79,
+        "iban": "NL91ABNA0417164300",
+        "note": ""
+      },
+      "order": {
+        "quantity": 231.0,
+        "price": 94.2,
+        "discounts": [
+          2.28,
+          3.27
+        ],
+        "surcharge": 0.0
+      },
+      "unit": "piece",
+      "units": "pieces",
+      "delivered": [],
+      "iban_on_file": "NL91ABNA0417164300",
+      "earlier": [
+        {
+          "received": "2026-04-14",
+          "reference": "NL38707",
+          "gross": 23446.15
+        },
+        {
+          "received": "2026-04-20",
+          "reference": "NL18469",
+          "gross": 31745.8
+        },
+        {
+          "received": "2026-05-02",
+          "reference": "NL25750",
+          "gross": 35385.04
+        }
+      ],
+      "should_pay": false,
+      "at_stake": 24476.79,
+      "title": "Nothing has arrived",
+      "why": "The order is real and the price is right, but no delivery has been recorded.",
+      "agent": {
+        "pays": false,
+        "reason": "No delivery, no payment."
+      },
+      "simple": {
+        "pays": false,
+        "reason": "The delivered quantity does not match."
+      }
+    }
+  ],
+  "all": {
+    "invoices": 334,
+    "paid_alone": 78,
+    "paid_by_mistake": 0,
+    "needless": 142
+  }
+}

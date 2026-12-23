@@ -4,6 +4,10 @@
 
 **A human-in-the-loop agent for month-end close and invoice exceptions. Code does the arithmetic and decides who must review. The model explains, classifies and cites policy.**
 
+### [Would you pay this invoice?](https://morichtereur.github.io/finance-close-control-agent/play/)
+
+Decide on six invoices yourself, then compare with a simple check and this agent. Two minutes, no login.
+
 ### [Open the live review queue](https://morichtereur.github.io/finance-close-control-agent/)
 
 334 synthetic invoices, no login. Open `INV-00166` for a €46,812 overcharge that looks like a 1.09% rounding difference.

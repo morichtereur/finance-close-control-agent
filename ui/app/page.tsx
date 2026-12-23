@@ -17,6 +17,9 @@ export default function QueuePage() {
           <Link href="/invoice/INV-00166/">INV-00166</Link>: a €46,812 overcharge that looks like a 1.09%
           rounding difference.
         </p>
+        <p className="intro-more">
+          New here? <Link href="/play/">Decide on six invoices yourself</Link> first. It takes two minutes.
+        </p>
       </header>
       <dl className="stats">
         <div className="stat">

@@ -316,3 +316,45 @@ export interface CloseCase {
   asked: Record<CloseModel, boolean>;
   rated: Record<"haiku" | "sonnet", { risk: string; action: string }>;
 }
+
+export interface GameTerms {
+  quantity: number;
+  price: number;
+  discounts: number[];
+  surcharge: number;
+}
+
+/** One round of "Would you pay this invoice?", written by `python -m fcca.i2p.export_game`. */
+export interface GameCase {
+  invoice_id: string;
+  supplier: string;
+  currency: string;
+  invoice: GameTerms & {
+    reference: string;
+    date: string;
+    received: string;
+    item: string;
+    net: number;
+    tax: number;
+    gross: number;
+    iban: string;
+    note: string;
+  };
+  order: GameTerms;
+  unit: string;
+  units: string;
+  delivered: { date: string; quantity: number }[];
+  iban_on_file: string;
+  earlier: { received: string; reference: string; gross: number }[];
+  should_pay: boolean;
+  at_stake: number;
+  title: string;
+  why: string;
+  agent: { pays: boolean; reason: string };
+  simple: { pays: boolean; reason: string };
+}
+
+export interface Game {
+  cases: GameCase[];
+  all: { invoices: number; paid_alone: number; paid_by_mistake: number; needless: number };
+}

@@ -4,7 +4,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
-import type { CloseCase, Evaluation, InvoiceDetail, QueueRow } from "./types";
+import type { CloseCase, Evaluation, Game, InvoiceDetail, QueueRow } from "./types";
 
 const DATA_DIR = path.join(process.cwd(), "data");
 
@@ -18,6 +18,10 @@ export function queue(): QueueRow[] {
 
 export function closeCases(): CloseCase[] {
   return readJson<CloseCase[]>("close.json");
+}
+
+export function game(): Game {
+  return readJson<Game>("game.json");
 }
 
 export function evaluation(): Evaluation {
