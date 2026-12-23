@@ -20,3 +20,9 @@ export function day(iso: string): string {
 }
 
 export const iban = (value: string) => value.replace(/(.{4})(?=.)/g, "$1 ");
+
+/** Figures on the paper itself carry no symbol, the total names the currency. */
+export const plain = (value: number, most = 2) =>
+  value.toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: most });
+
+export const dotted = (iso: string) => iso.split("-").reverse().join(".");

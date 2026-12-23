@@ -330,6 +330,8 @@ export interface GameCase {
   supplier: string;
   country: string;
   tax_id: string;
+  bank_name: string;
+  payment_days: number;
   /** The spot that gives it away, marked once the visitor has decided. */
   mark: "" | "discounts" | "iban" | "surcharge" | "reference" | "delivery";
   /** What a reviewer would write on the paper. */
@@ -340,6 +342,9 @@ export interface GameCase {
     date: string;
     received: string;
     item: string;
+    item_no: string;
+    order: string;
+    tax_rate: number;
     amount: number;
     net: number;
     tax: number;

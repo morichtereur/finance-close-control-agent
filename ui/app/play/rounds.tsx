@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Game, GameCase } from "@/lib/types";
 
 import { amount, day, iban, unitPrice } from "./format";
-import { Mark, Sheet } from "./sheet";
+import { Ink, Mark, Sheet } from "./sheet";
 
 /** Whether a decision was right, and if not, which way it went wrong. */
 function verdict(pays: boolean, c: GameCase): string {
@@ -61,6 +61,7 @@ export function Rounds({ game }: { game: Game }) {
   if (done) {
     return (
       <div className="play">
+        <Ink />
         <h1 ref={top} tabIndex={-1}>
           {summary(answers, cases)}
         </h1>
@@ -94,6 +95,7 @@ export function Rounds({ game }: { game: Game }) {
 
   return (
     <div className="play">
+      <Ink />
       <header className="play-head">
         <h1 ref={top} tabIndex={-1}>
           Would you pay this invoice?

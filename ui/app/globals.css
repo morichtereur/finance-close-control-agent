@@ -1216,109 +1216,97 @@ tbody .row-detail:hover > td {
   margin-top: var(--s3);
 }
 
-/* The invoice is somebody else's document lying on this page's desk, so it does
-   not follow the greyscale of the rest: each supplier has its own paper. */
-.desk {
-  padding: var(--s5);
-  background: #dfe3e6;
+/* The invoice is somebody else's document, so it does not use this page's type
+   or colours: it is a printed page, checked with a red pen and a stamp. */
+@font-face {
+  font-family: "Reenie Beanie";
+  src: url("./play/reenie-beanie-latin-400-normal.woff2") format("woff2");
+  font-display: swap;
 }
 
 .sheet {
-  --brand: #24506b;
-  position: relative;
+  --print: #2a2a28;
+  --pen: #b3231b;
+  --pen-fine: #1d5e40;
   display: flex;
   flex-direction: column;
-  min-height: 580px;
-  padding: 36px 32px 24px;
-  background: #fff;
-  box-shadow: 0 1px 2px rgb(18 22 26 / 18%), 0 10px 24px rgb(18 22 26 / 12%);
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  font-size: 14px;
-  line-height: 1.45;
+  min-height: 590px;
+  padding: 36px 32px 16px;
+  border: 1px solid #cfcec7;
+  background: #fdfdfb;
+  color: var(--print);
+  font: 14px/1.45 Arial, "Liberation Sans", Helvetica, sans-serif;
 }
 
 .play .sheet p {
   margin: 0;
 }
 
-.sheet-head {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  gap: 14px;
-  align-items: start;
+.play .sheet-small {
+  color: #5d5c57;
+  font-size: 12.5px;
 }
 
-.sheet-logo {
-  display: grid;
-  place-items: center;
-  width: 46px;
-  height: 46px;
-  background: var(--brand);
-  color: #fff;
+.sheet-head,
+.sheet-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.sheet-head .sheet-small,
+.sheet-meta .sheet-small {
+  text-align: right;
+}
+
+.sheet-name {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.sheet-meta {
+  align-items: flex-end;
+  margin-top: 32px;
+}
+
+.sheet-title {
   font-size: 17px;
   font-weight: 700;
 }
 
-.sheet-from {
-  font-size: 12.5px;
+.sheet table {
+  margin-top: 18px;
+  font-size: inherit;
 }
 
-.sheet-from strong {
-  font-size: 15px;
-}
-
-.play .sheet-title {
-  color: var(--brand);
-  font-size: 26px;
-  font-weight: 700;
-  line-height: 1.1;
-}
-
-.sheet-meta {
-  display: flex;
-  gap: 36px;
-  margin: 34px 0 0;
-}
-
-.sheet-meta dt,
-.sheet-lines th {
-  color: var(--ink-3);
-  font-size: 12px;
-  font-weight: 400;
-}
-
-.sheet-meta dd {
-  margin: 0;
-  font-weight: 700;
-}
-
-.sheet-lines {
-  margin-top: 28px;
-  font-size: 13.5px;
-}
-
-.sheet-lines thead th {
+.sheet thead th {
   position: static;
-  padding: 0 0 6px 10px;
-  border-bottom: 2px solid var(--brand);
+  padding: 5px 0 5px 12px;
+  border: solid var(--print);
+  border-width: 1px 0;
   background: none;
+  color: inherit;
+  font-size: 12.5px;
+  font-weight: 400;
   letter-spacing: 0;
-  text-transform: none;
   text-align: right;
+  text-transform: none;
 }
 
-.sheet-lines td {
-  padding: 10px 0 10px 10px;
-  border-bottom: 1px solid var(--rule);
+.sheet tbody td {
+  padding: 9px 0 14px 12px;
+  border: 0;
   font-variant-numeric: tabular-nums;
   text-align: right;
+  vertical-align: top;
 }
 
-.sheet-lines tbody tr:hover td {
+.sheet tbody tr:hover td {
   background: none;
 }
 
-.sheet-lines :is(th, td):first-child {
+.sheet table :is(th, td):first-child {
   padding-left: 0;
   text-align: left;
 }
@@ -1326,14 +1314,10 @@ tbody .row-detail:hover > td {
 .sheet-sums {
   display: grid;
   grid-template-columns: auto auto;
-  gap: 5px 24px;
+  gap: 3px 26px;
   align-self: flex-end;
-  margin: 18px 0 0;
+  margin: 4px 0 0;
   text-align: right;
-}
-
-.sheet-sums dt {
-  text-align: left;
 }
 
 .sheet-sums dd {
@@ -1342,158 +1326,186 @@ tbody .row-detail:hover > td {
 }
 
 .sheet-sums .sheet-total {
-  padding-top: 8px;
-  color: var(--brand);
-  font-size: 18px;
+  padding-top: 7px;
+  font-size: 16px;
   font-weight: 700;
 }
 
-.play .sheet .sheet-note {
-  margin-top: 26px;
+.sheet-hand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 96px;
+  margin-top: 12px;
 }
 
-.sheet-foot {
+.sheet-note {
+  padding-bottom: 14px;
+}
+
+.sheet footer {
   margin-top: auto;
-  padding-top: 32px;
-  font-size: 13px;
+  padding-top: 9px;
+  border-top: 1px solid #cfcec7;
 }
 
-/* Letterheads. */
-.sheet-serif {
-  --brand: #4b2e63;
+/* How each supplier prints. */
+.sheet-serif .sheet-name {
+  font: 700 20px/1.2 "Times New Roman", Times, serif;
+}
+
+.sheet-centred {
   font-family: Georgia, "Times New Roman", serif;
 }
 
-.sheet-serif .sheet-logo {
-  border-radius: 50%;
+.sheet-centred .sheet-head {
+  flex-direction: column;
+  gap: 2px;
+  align-items: center;
+  padding-bottom: 14px;
+  border-bottom: 3px double var(--print);
 }
 
-.sheet-serif .sheet-title {
+.play .sheet-centred .sheet-head .sheet-small {
+  text-align: center;
+}
+
+.sheet-centred .sheet-name {
+  font-size: 21px;
   font-weight: 400;
 }
 
-.sheet-band {
-  --brand: #17624a;
-}
-
-.desk .sheet-band {
-  padding-top: 0;
-}
-
-.sheet-band .sheet-head {
-  margin: 0 -32px;
-  padding: 22px 32px;
-  background: var(--brand);
-  color: #fff;
-}
-
-.sheet-band .sheet-logo {
-  background: #fff;
-  color: var(--brand);
-}
-
-.play .sheet-band .sheet-title {
-  color: #fff;
+.sheet-centred .sheet-meta {
+  margin-top: 22px;
 }
 
 .sheet-typed {
-  --brand: #1c1c1c;
-  font-family: "Courier New", Courier, monospace;
+  font-family: "Courier New", "Liberation Mono", Courier, monospace;
   font-size: 13px;
 }
 
-.sheet-typed .sheet-lines {
+.sheet-typed thead th {
+  border-style: dashed;
+}
+
+.sheet-typed .sheet-name,
+.sheet-typed .sheet-title {
+  font-size: 16px;
+}
+
+.sheet-boxed {
+  font-family: Verdana, "DejaVu Sans", Geneva, sans-serif;
   font-size: 12.5px;
 }
 
-.sheet-typed .sheet-lines :is(th, td) {
-  padding-left: 20px;
+.sheet-boxed .sheet-head {
+  flex-direction: row-reverse;
 }
 
-.sheet-typed .sheet-lines :is(th, td):first-child {
-  padding-left: 0;
+.sheet-boxed .sheet-head .sheet-small {
+  text-align: left;
 }
 
-.sheet-typed .sheet-logo {
-  border: 2px solid var(--brand);
-  background: none;
-  color: var(--brand);
+.play .sheet-boxed .sheet-small,
+.sheet-boxed thead th {
+  font-size: 11.5px;
 }
 
-.sheet-orange {
-  --brand: #b4500f;
+.sheet-boxed .sheet-name {
+  color: #9a4a12;
 }
 
-.sheet-orange .sheet-logo {
-  border-radius: 23px 23px 23px 0;
+.sheet-boxed table :is(th, td),
+.sheet-boxed table :is(th, td):first-child {
+  padding: 7px 8px;
+  border: 1px solid #8f8e88;
 }
 
-/* A pen ring around the spot that gives it away. */
+.sheet-boxed .sheet-sums {
+  margin-top: 14px;
+}
+
+/* The checker's pen and stamp. */
 .ring {
   position: relative;
-  z-index: 0;
+  display: inline-block;
   background: none;
   color: inherit;
-  white-space: nowrap;
 }
 
-.ring::after {
-  content: "";
+.ring svg {
   position: absolute;
-  inset: -7px -14px -6px;
-  border: 2.5px solid var(--signal);
-  border-radius: 48% 52% 55% 45% / 58% 46% 54% 42%;
-  transform: rotate(-1.5deg);
+  top: -8px;
+  left: -14px;
+  width: calc(100% + 28px);
+  height: calc(100% + 15px);
+  overflow: visible;
   pointer-events: none;
 }
 
-.sheet-foot .ring {
+.ring path {
+  fill: none;
+  stroke: var(--pen, #b3231b);
+  stroke-width: 2;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.ring-fine path {
+  stroke: var(--pen-fine, #1d5e40);
+}
+
+.sheet-title .ring,
+.sheet footer .ring {
   margin-left: 10px;
 }
 
-.ring-fine::after {
-  border-color: #17624a;
+.pen {
+  max-width: 15rem;
+  color: var(--pen);
+  text-wrap: balance;
+  font: 32px/0.9 "Reenie Beanie", cursive;
+  transform: rotate(-4deg);
 }
 
-/* The visitor's own decision, stamped on the paper. */
-.sheet-meta .stamp {
-  align-self: center;
-  margin-left: auto;
-  padding: 1px 13px;
-  border: 3px solid var(--signal);
-  color: var(--signal);
-  font: 700 23px/1.3 "Helvetica Neue", Helvetica, Arial, sans-serif;
-  opacity: 0.85;
-  transform: rotate(-8deg);
+.pen-fine {
+  color: var(--pen-fine);
+}
+
+.stamp {
+  flex: none;
+  margin-left: auto !important;
+  padding: 2px 12px 1px;
+  border: 3px solid var(--pen);
+  color: var(--pen);
+  font: 700 22px/1.3 Arial, "Liberation Sans", Helvetica, sans-serif;
+  letter-spacing: 0.06em;
+  filter: url("#ink");
+  transform: rotate(-5deg);
   animation: stamp 160ms ease-out;
 }
 
-.sheet-meta .stamp-paid {
-  border-color: #24506b;
-  color: #24506b;
+.stamp-paid {
+  border-color: #24476b;
+  color: #24476b;
 }
 
-/* The note a reviewer would leave next to it. */
-.play .sheet .pen {
-  max-width: 24rem;
-  margin-top: 34px;
-  padding-left: 12px;
-  border-left: 2.5px solid var(--signal);
-  color: var(--signal);
-  font: 600 17px/1.35 var(--font-sans-stack);
+@keyframes stamp {
+  from {
+    opacity: 0;
+    transform: rotate(-5deg) scale(1.4);
+  }
 }
 
-.play .sheet .pen-fine {
-  border-color: #17624a;
-  color: #17624a;
+@media (prefers-reduced-motion: reduce) {
+  .stamp {
+    animation: none;
+  }
 }
 
-.visually-hidden {
+.ink {
   position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
 }
 
 /* The six papers again at the end, small, with everything written on them. */
@@ -1517,41 +1529,23 @@ tbody .row-detail:hover > td {
 }
 
 .mini {
-  aspect-ratio: 500 / 590;
+  aspect-ratio: 500 / 610;
   margin-bottom: var(--s2);
   overflow: hidden;
-  border: 1px solid var(--rule);
+  border: 1px solid #cfcec7;
 }
 
-.mini .desk {
+.play .mini .sheet {
   width: 500px;
-  margin: 0;
-  padding: 0;
+  min-height: 610px;
+  padding: 32px 28px 16px;
+  border: 0;
   transform: scale(var(--mini-scale, 0.34));
   transform-origin: 0 0;
 }
 
-.mini .sheet {
-  min-height: 590px;
-  padding: 36px 28px 24px;
-  box-shadow: none;
-}
-
 .mini .stamp {
   animation: none;
-}
-
-@keyframes stamp {
-  from {
-    opacity: 0;
-    transform: rotate(-8deg) scale(1.5);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .sheet-meta .stamp {
-    animation: none;
-  }
 }
 
 .facts {
@@ -1683,65 +1677,51 @@ button.play-next {
     gap: var(--s5);
   }
 
-  .desk {
-    margin-inline: calc(-1 * var(--s3));
-    padding: var(--s3);
-  }
-
   .pile {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     font-size: 13px;
   }
 
-  .sheet-meta {
-    gap: 20px;
-  }
-
-  .sheet-meta .stamp {
-    font-size: 18px;
-  }
-
-  .desk .sheet {
+  .play-grid .sheet {
     min-height: 0;
-    padding: 24px 16px 20px;
+    padding: 22px 16px 12px;
+    font-size: 12.5px;
   }
 
-  .desk .sheet-band {
-    padding-top: 0;
-  }
-
-  .sheet-band .sheet-head {
-    margin-inline: -16px;
-    padding: 18px 16px;
-  }
-
-  .play .sheet-title {
-    font-size: 20px;
-  }
-
-  .sheet-lines {
-    font-size: 12px;
-  }
-
-  .sheet-lines thead th {
-    font-size: 11px;
-    white-space: normal;
-  }
-
-  .sheet-lines .ring {
-    white-space: normal;
-  }
-
-  .sheet-typed .sheet-lines {
+  .play-grid .sheet-typed,
+  .play-grid .sheet-boxed {
     font-size: 11px;
   }
 
-  .sheet-lines :is(th, td) {
-    padding-left: 12px !important;
+  .play-grid .sheet .sheet-small,
+  .play-grid .sheet thead th {
+    font-size: 11px;
   }
 
-  .sheet-lines :is(th, td):first-child {
-    padding-left: 0 !important;
+  .play-grid .sheet-typed thead th,
+  .play-grid .sheet-boxed thead th {
+    font-size: 10px;
+  }
+
+  .play-grid .sheet-name,
+  .play-grid .sheet-title {
+    font-size: 15px;
+  }
+
+  .play-grid .sheet :is(th, td) {
+    white-space: normal;
+  }
+
+  .play-grid .sheet-boxed table :is(th, td) {
+    padding: 6px 5px;
+  }
+
+  .play-grid .pen {
+    font-size: 28px;
+  }
+
+  .play-grid .stamp {
+    font-size: 18px;
   }
 
   .play-actions button {

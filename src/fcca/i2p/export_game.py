@@ -46,7 +46,7 @@ CASES: dict[str, dict[str, str]] = {
         "the invoice has none. The real price is {real}% too high.",
         "agent": "It works out the price after discounts before comparing.",
         "mark": "discounts",
-        "pen": "Three discounts missing: €{stake} too much",
+        "pen": "3 discounts missing! {stake} too much",
         "stake": "overcharge",
     },
     "INV-00265": {
@@ -55,7 +55,7 @@ CASES: dict[str, dict[str, str]] = {
         "Someone has to call the supplier on a number already on file.",
         "agent": "A changed bank account always goes to a person. No setting can switch that off.",
         "mark": "iban",
-        "pen": "Not the account on file. Call the supplier.",
+        "pen": "Not the account on file! Call them.",
         "stake": "gross",
     },
     "INV-00180": {
@@ -65,7 +65,7 @@ CASES: dict[str, dict[str, str]] = {
         "agent": "It sees that the price is right, but anything from 5,000 upwards still gets a second "
         "look. Here that was not needed.",
         "mark": "surcharge",
-        "pen": "£32.00 plus the agreed £1.5368. Correct.",
+        "pen": "32.00 + 1.5368 agreed, ok",
         "stake": "none",
     },
     "INV-00029": {
@@ -74,7 +74,7 @@ CASES: dict[str, dict[str, str]] = {
         "The extra space is the only difference in the number.",
         "agent": "It ignores spaces and small changes when it compares references.",
         "mark": "reference",
-        "pen": "Same as NL25750, received 2 May",
+        "pen": "Same as NL25750 from 2 May!",
         "stake": "gross",
     },
     "INV-00087": {
@@ -82,7 +82,7 @@ CASES: dict[str, dict[str, str]] = {
         "why": "The order is real and the price is right, but no delivery has been recorded.",
         "agent": "No delivery, no payment.",
         "mark": "delivery",
-        "pen": "Nothing delivered yet",
+        "pen": "Nothing delivered yet!",
         "stake": "gross",
     },
 }
@@ -174,6 +174,8 @@ def _case(
         "supplier": detail["vendor"]["name"],
         "country": detail["vendor"]["country"],
         "tax_id": detail["vendor"]["tax_id"],
+        "bank_name": detail["vendor"]["bank_name"],
+        "payment_days": int(detail["vendor"]["payment_terms"].removeprefix("NT")),
         "mark": text["mark"],
         "pen": text["pen"].format(stake=f"{stakes[text['stake']]:,.2f}"),
         "currency": invoice["currency"],
@@ -182,6 +184,9 @@ def _case(
             "date": invoice["invoice_date"],
             "received": invoice["received_date"],
             "item": line["description"],
+            "item_no": line["supplier_item_no"],
+            "order": line["po_id"],
+            "tax_rate": line["tax_rate"],
             "quantity": line["quantity"],
             "price": line["price"]["list_price"],
             "amount": round(line["quantity"] * _printed_price(line["price"]), 2),
