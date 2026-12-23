@@ -60,7 +60,7 @@ export function Sheet({ c, decision }: { c: GameCase; decision: boolean | null }
         <p className="sheet-small">
           {COUNTRY[c.country] ?? c.country}
           <br />
-          VAT ID {c.tax_id}
+          {c.country === "DE" ? "VAT ID" : "German VAT ID"} {c.tax_id}
         </p>
       </header>
 

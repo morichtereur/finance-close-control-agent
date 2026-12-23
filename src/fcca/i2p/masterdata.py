@@ -30,6 +30,9 @@ REPORTING_CURRENCY = "EUR"
 FX_TO_EUR: dict[str, float] = {"EUR": 1.0, "USD": 0.92, "GBP": 1.17, "CHF": 1.05}
 
 
+#: Every supplier delivers from stock in Germany, so each invoices German VAT
+#: under a German VAT ID, wherever it is based. The IDs of the foreign suppliers
+#: fail the check digit on purpose: no real company can hold them.
 VENDORS: tuple[Vendor, ...] = (
     Vendor(
         vendor_id="V-10010",
@@ -47,7 +50,7 @@ VENDORS: tuple[Vendor, ...] = (
         country="NL",
         currency="EUR",
         payment_terms="NT45",
-        tax_id="NL004495445B01",
+        tax_id="DE304495440",
         bank_iban="NL91ABNA0417164300",
         bank_name="Amstel Zakenbank",
     ),
@@ -57,7 +60,7 @@ VENDORS: tuple[Vendor, ...] = (
         country="FR",
         currency="EUR",
         payment_terms="NT60",
-        tax_id="FR40303265045",
+        tax_id="DE303265046",
         bank_iban="FR7630006000011234567890189",
         bank_name="Banque de la Sarthe",
     ),
@@ -67,7 +70,7 @@ VENDORS: tuple[Vendor, ...] = (
         country="GB",
         currency="GBP",
         payment_terms="NT30",
-        tax_id="GB980780684",
+        tax_id="DE307806808",
         bank_iban="GB29NWBK60161331926819",
         bank_name="Northgate Commercial",
     ),
@@ -77,7 +80,7 @@ VENDORS: tuple[Vendor, ...] = (
         country="CH",
         currency="CHF",
         payment_terms="NT14",
-        tax_id="CHE116281812",
+        tax_id="DE316281805",
         bank_iban="CH9300762011623852957",
         bank_name="Kantonalbank Aargau",
     ),
@@ -97,7 +100,7 @@ VENDORS: tuple[Vendor, ...] = (
         country="NL",
         currency="EUR",
         payment_terms="NT45",
-        tax_id="NL810876123B01",
+        tax_id="DE310876104",
         bank_iban="NL39RABO0300065264",
         bank_name="Amstel Zakenbank",
     ),
@@ -107,7 +110,7 @@ VENDORS: tuple[Vendor, ...] = (
         country="FR",
         currency="EUR",
         payment_terms="NT60",
-        tax_id="FR89552081317",
+        tax_id="DE355208107",
         bank_iban="FR1420041010050500013M02606",
         bank_name="Banque de la Sarthe",
     ),
