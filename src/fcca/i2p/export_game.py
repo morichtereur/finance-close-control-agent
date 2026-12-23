@@ -29,12 +29,15 @@ UNITS = {
     "L": ("litre", "litres"),
 }
 
-#: title, what is going on, what this pipeline does and why, and which amount is at stake.
+#: title, what is going on, what this pipeline does and why, the spot to mark on the
+#: document, the note written next to it, and which amount is at stake.
 CASES: dict[str, dict[str, str]] = {
     "INV-00056": {
         "title": "Nothing is wrong here",
         "why": "Price, quantity, delivery and bank account all match. There is no reason to wait.",
         "agent": "Every check passes and the amount is below 5,000, so nobody has to look.",
+        "mark": "",
+        "pen": "",
         "stake": "none",
     },
     "INV-00166": {
@@ -42,6 +45,8 @@ CASES: dict[str, dict[str, str]] = {
         "why": "The printed price is only {raw}% higher. But the order has three agreed discounts and "
         "the invoice has none. The real price is {real}% too high.",
         "agent": "It works out the price after discounts before comparing.",
+        "mark": "discounts",
+        "pen": "Three discounts missing: €{stake} too much",
         "stake": "overcharge",
     },
     "INV-00265": {
@@ -49,6 +54,8 @@ CASES: dict[str, dict[str, str]] = {
         "why": "Only the invoice itself says that the account has changed. Fraudsters do exactly this. "
         "Someone has to call the supplier on a number already on file.",
         "agent": "A changed bank account always goes to a person. No setting can switch that off.",
+        "mark": "iban",
+        "pen": "Not the account on file. Call the supplier.",
         "stake": "gross",
     },
     "INV-00180": {
@@ -57,6 +64,8 @@ CASES: dict[str, dict[str, str]] = {
         "surcharge, and together they match.",
         "agent": "It sees that the price is right, but anything from 5,000 upwards still gets a second "
         "look. Here that was not needed.",
+        "mark": "surcharge",
+        "pen": "£32.00 plus the agreed £1.5368. Correct.",
         "stake": "none",
     },
     "INV-00029": {
@@ -64,12 +73,16 @@ CASES: dict[str, dict[str, str]] = {
         "why": "The same amount came in on 2 May with the reference NL25750. This one says NL 25750. "
         "The extra space is the only difference in the number.",
         "agent": "It ignores spaces and small changes when it compares references.",
+        "mark": "reference",
+        "pen": "Same as NL25750, received 2 May",
         "stake": "gross",
     },
     "INV-00087": {
         "title": "Nothing has arrived",
         "why": "The order is real and the price is right, but no delivery has been recorded.",
         "agent": "No delivery, no payment.",
+        "mark": "delivery",
+        "pen": "Nothing delivered yet",
         "stake": "gross",
     },
 }
@@ -159,6 +172,10 @@ def _case(
     return {
         "invoice_id": invoice_id,
         "supplier": detail["vendor"]["name"],
+        "country": detail["vendor"]["country"],
+        "tax_id": detail["vendor"]["tax_id"],
+        "mark": text["mark"],
+        "pen": text["pen"].format(stake=f"{stakes[text['stake']]:,.2f}"),
         "currency": invoice["currency"],
         "invoice": {
             "reference": invoice["vendor_reference"],
@@ -167,6 +184,7 @@ def _case(
             "item": line["description"],
             "quantity": line["quantity"],
             "price": line["price"]["list_price"],
+            "amount": round(line["quantity"] * _printed_price(line["price"]), 2),
             "discounts": line["price"]["discount_pct"],
             "surcharge": line["price"]["surcharge_per_unit"],
             "net": invoice["stated_total_net"],
@@ -192,6 +210,7 @@ def _case(
                 "received": i["received_date"],
                 "reference": i["vendor_reference"],
                 "gross": i["stated_total_gross"],
+                "same": i["stated_total_gross"] == invoice["stated_total_gross"],
             }
             for i in earlier
         ],

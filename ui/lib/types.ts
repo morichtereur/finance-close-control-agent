@@ -328,12 +328,19 @@ export interface GameTerms {
 export interface GameCase {
   invoice_id: string;
   supplier: string;
+  country: string;
+  tax_id: string;
+  /** The spot that gives it away, marked once the visitor has decided. */
+  mark: "" | "discounts" | "iban" | "surcharge" | "reference" | "delivery";
+  /** What a reviewer would write on the paper. */
+  pen: string;
   currency: string;
   invoice: GameTerms & {
     reference: string;
     date: string;
     received: string;
     item: string;
+    amount: number;
     net: number;
     tax: number;
     gross: number;
@@ -345,7 +352,7 @@ export interface GameCase {
   units: string;
   delivered: { date: string; quantity: number }[];
   iban_on_file: string;
-  earlier: { received: string; reference: string; gross: number }[];
+  earlier: { received: string; reference: string; gross: number; same: boolean }[];
   should_pay: boolean;
   at_stake: number;
   title: string;

@@ -3,44 +3,10 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
-import type { Game, GameCase, GameTerms } from "@/lib/types";
+import type { Game, GameCase } from "@/lib/types";
 
-const SYMBOL: Record<string, string> = { EUR: "€", GBP: "£" };
-
-function amount(value: number, currency: string): string {
-  const digits = value.toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  return `${SYMBOL[currency] ?? `${currency} `}${digits}`;
-}
-
-function day(iso: string): string {
-  return new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-    timeZone: "UTC",
-  });
-}
-
-const iban = (value: string) => value.replace(/(.{4})(?=.)/g, "$1 ");
-
-function Terms({ terms, c }: { terms: GameTerms; c: GameCase }) {
-  return (
-    <>
-      <dt>Quantity</dt>
-      <dd>
-        {terms.quantity} {c.units}
-      </dd>
-      <dt>Price</dt>
-      <dd>
-        {amount(terms.price, c.currency)} per {c.unit}
-      </dd>
-      <dt>Discounts</dt>
-      <dd>{terms.discounts.length ? terms.discounts.map((d) => `${d}%`).join(", then ") : "none"}</dd>
-      <dt>Surcharge</dt>
-      <dd>{terms.surcharge ? `${amount(terms.surcharge, c.currency)} per ${c.unit}` : "none"}</dd>
-    </>
-  );
-}
+import { amount, day, iban, unitPrice } from "./format";
+import { Mark, Sheet } from "./sheet";
 
 /** Whether a decision was right, and if not, which way it went wrong. */
 function verdict(pays: boolean, c: GameCase): string {
@@ -55,6 +21,7 @@ export function Rounds({ game }: { game: Game }) {
   const top = useRef<HTMLHeadingElement>(null);
   const result = useRef<HTMLHeadingElement>(null);
   const started = useRef(false);
+  const pile = useRef<HTMLOListElement>(null);
 
   const done = round === cases.length;
   const answered = answers.length > round;
@@ -66,6 +33,20 @@ export function Rounds({ game }: { game: Game }) {
     target?.focus({ preventScroll: true });
     target?.scrollIntoView({ block: answered && !done ? "nearest" : "start" });
   }, [round, answered, done]);
+
+  // The closing overview shows the same 500 pixel wide papers, scaled to their column.
+  useEffect(() => {
+    const list = pile.current;
+    if (!done || !list) return;
+    const fit = () => {
+      const width = list.querySelector(".mini")?.clientWidth ?? 170;
+      list.style.setProperty("--mini-scale", String(width / 500));
+    };
+    fit();
+    const observer = new ResizeObserver(fit);
+    observer.observe(list);
+    return () => observer.disconnect();
+  }, [done]);
 
   function answer(pays: boolean) {
     started.current = true;
@@ -83,6 +64,19 @@ export function Rounds({ game }: { game: Game }) {
         <h1 ref={top} tabIndex={-1}>
           {summary(answers, cases)}
         </h1>
+        <ol className="pile" ref={pile}>
+          {cases.map((item, i) => (
+            <li key={item.invoice_id}>
+              <div className="mini" aria-hidden="true">
+                <Sheet c={item} decision={answers[i]} />
+              </div>
+              <strong className={answers[i] === item.should_pay ? undefined : "bad"}>
+                {verdict(answers[i], item)}
+              </strong>
+              <span>{item.supplier}</span>
+            </li>
+          ))}
+        </ol>
         <Score answers={answers} game={game} />
         <div className="play-actions">
           <button className="play-main" onClick={restart}>
@@ -114,38 +108,31 @@ export function Rounds({ game }: { game: Game }) {
       </header>
 
       <div className="play-grid">
-        <section className="paper" aria-label="The invoice">
-          <div className="paper-top">
-            <strong>{c.supplier}</strong>
-            <span>Invoice</span>
-          </div>
-          <dl className="facts">
-            <dt>Number</dt>
-            <dd>{c.invoice.reference}</dd>
-            <dt>Date</dt>
-            <dd>{day(c.invoice.date)}</dd>
-            <dt>For</dt>
-            <dd>{c.invoice.item}</dd>
-            <Terms terms={c.invoice} c={c} />
-          </dl>
-          <dl className="sums">
-            <dt>Net</dt>
-            <dd>{amount(c.invoice.net, c.currency)}</dd>
-            <dt>VAT</dt>
-            <dd>{amount(c.invoice.tax, c.currency)}</dd>
-            <dt>To pay</dt>
-            <dd>{amount(c.invoice.gross, c.currency)}</dd>
-          </dl>
-          <p className="paper-bank">
-            Pay to <span>{iban(c.invoice.iban)}</span>
-          </p>
-          {c.invoice.note && <p className="paper-note">{c.invoice.note}</p>}
-        </section>
+        <Sheet key={c.invoice_id} c={c} decision={answered ? mine : null} />
 
         <section className="known" aria-label="What the company knows">
           <h2>What was ordered</h2>
           <dl className="facts">
-            <Terms terms={c.order} c={c} />
+            <dt>Quantity</dt>
+            <dd>
+              {c.order.quantity} {c.units}
+            </dd>
+            <dt>Price</dt>
+            <dd>
+              {unitPrice(c.order.price, c.currency)} per {c.unit}
+            </dd>
+            <dt>Discounts</dt>
+            <dd>
+              <Mark on={answered && c.mark === "discounts"} fine={c.should_pay}>
+                {c.order.discounts.length ? c.order.discounts.map((d) => `${d}%`).join(", then ") : "none"}
+              </Mark>
+            </dd>
+            <dt>Surcharge</dt>
+            <dd>
+              <Mark on={answered && c.mark === "surcharge"} fine={c.should_pay}>
+                {c.order.surcharge ? `${unitPrice(c.order.surcharge, c.currency)} per ${c.unit}` : "none"}
+              </Mark>
+            </dd>
           </dl>
           <h2>What arrived</h2>
           <dl className="facts">
@@ -161,14 +148,22 @@ export function Rounds({ game }: { game: Game }) {
             ) : (
               <div className="pair">
                 <dt>Delivery</dt>
-                <dd>none recorded</dd>
+                <dd>
+                  <Mark on={answered && c.mark === "delivery"} fine={c.should_pay}>
+                    none recorded
+                  </Mark>
+                </dd>
               </div>
             )}
           </dl>
           <h2>About the supplier</h2>
           <dl className="facts">
             <dt>Bank account</dt>
-            <dd>{iban(c.iban_on_file)}</dd>
+            <dd>
+              <Mark on={answered && c.mark === "iban"} fine={c.should_pay}>
+                {iban(c.iban_on_file)}
+              </Mark>
+            </dd>
           </dl>
           <h2>Earlier invoices with the closest amounts</h2>
           <dl className="facts">
@@ -176,7 +171,9 @@ export function Rounds({ game }: { game: Game }) {
               <div key={e.reference} className="pair">
                 <dt>{day(e.received)}</dt>
                 <dd>
-                  {e.reference}, {amount(e.gross, c.currency)}
+                  <Mark on={answered && c.mark === "reference" && e.same} fine={c.should_pay}>
+                    {e.reference}, {amount(e.gross, c.currency)}
+                  </Mark>
                 </dd>
               </div>
             ))}

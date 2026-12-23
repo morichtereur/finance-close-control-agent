@@ -3,6 +3,10 @@
     {
       "invoice_id": "INV-00056",
       "supplier": "Nordwerk Industrieteile GmbH",
+      "country": "DE",
+      "tax_id": "DE811907980",
+      "mark": "",
+      "pen": "",
       "currency": "EUR",
       "invoice": {
         "reference": "DE81271",
@@ -11,6 +15,7 @@
         "item": "Buffer solution pH 7.00",
         "quantity": 214.0,
         "price": 18.9,
+        "amount": 4044.6,
         "discounts": [],
         "surcharge": 0.0,
         "net": 4044.6,
@@ -38,17 +43,20 @@
         {
           "received": "2026-05-18",
           "reference": "DE52012",
-          "gross": 5220.86
+          "gross": 5220.86,
+          "same": false
         },
         {
           "received": "2026-07-08",
           "reference": "DE80216",
-          "gross": 4345.43
+          "gross": 4345.43,
+          "same": false
         },
         {
           "received": "2026-07-06",
           "reference": "DE30709",
-          "gross": 4157.56
+          "gross": 4157.56,
+          "same": false
         }
       ],
       "should_pay": true,
@@ -67,6 +75,10 @@
     {
       "invoice_id": "INV-00166",
       "supplier": "Castellane Chimie SA",
+      "country": "FR",
+      "tax_id": "FR89552081317",
+      "mark": "discounts",
+      "pen": "Three discounts missing: €46,811.74 too much",
       "currency": "EUR",
       "invoice": {
         "reference": "FR55862",
@@ -75,6 +87,7 @@
         "item": "Servo controller board rev C",
         "quantity": 206.0,
         "price": 1666.043095,
+        "amount": 343204.88,
         "discounts": [],
         "surcharge": 0.0,
         "net": 343204.88,
@@ -106,17 +119,20 @@
         {
           "received": "2026-06-01",
           "reference": "FR63598",
-          "gross": 379973.2
+          "gross": 379973.2,
+          "same": false
         },
         {
           "received": "2026-05-10",
           "reference": "FR48382",
-          "gross": 165366.15
+          "gross": 165366.15,
+          "same": false
         },
         {
           "received": "2026-05-09",
           "reference": "FR77849",
-          "gross": 157474.39
+          "gross": 157474.39,
+          "same": false
         }
       ],
       "should_pay": false,
@@ -135,6 +151,10 @@
     {
       "invoice_id": "INV-00265",
       "supplier": "Meridian Facility Services",
+      "country": "DE",
+      "tax_id": "DE290517341",
+      "mark": "iban",
+      "pen": "Not the account on file. Call the supplier.",
       "currency": "EUR",
       "invoice": {
         "reference": "DE74585",
@@ -143,6 +163,7 @@
         "item": "Cutting fluid, semi-synthetic",
         "quantity": 55.0,
         "price": 129.0,
+        "amount": 7095.0,
         "discounts": [
           6.0
         ],
@@ -174,12 +195,14 @@
         {
           "received": "2026-04-22",
           "reference": "DE91864",
-          "gross": 12218.19
+          "gross": 12218.19,
+          "same": false
         },
         {
           "received": "2026-04-20",
           "reference": "DE47741",
-          "gross": 23677.5
+          "gross": 23677.5,
+          "same": false
         }
       ],
       "should_pay": false,
@@ -198,6 +221,10 @@
     {
       "invoice_id": "INV-00180",
       "supplier": "Halstead Precision Ltd",
+      "country": "GB",
+      "tax_id": "GB980780684",
+      "mark": "surcharge",
+      "pen": "£32.00 plus the agreed £1.5368. Correct.",
       "currency": "GBP",
       "invoice": {
         "reference": "GB48117",
@@ -206,6 +233,7 @@
         "item": "Cleaning service, per hour",
         "quantity": 163.0,
         "price": 33.5368,
+        "amount": 5466.5,
         "discounts": [],
         "surcharge": 0.0,
         "net": 5466.5,
@@ -233,17 +261,20 @@
         {
           "received": "2026-07-02",
           "reference": "GB33220",
-          "gross": 6363.82
+          "gross": 6363.82,
+          "same": false
         },
         {
           "received": "2026-05-23",
           "reference": "GB95108",
-          "gross": 6168.96
+          "gross": 6168.96,
+          "same": false
         },
         {
           "received": "2026-04-29",
           "reference": "GB64628",
-          "gross": 4975.56
+          "gross": 4975.56,
+          "same": false
         }
       ],
       "should_pay": true,
@@ -262,6 +293,10 @@
     {
       "invoice_id": "INV-00029",
       "supplier": "Delta Componenten B.V.",
+      "country": "NL",
+      "tax_id": "NL004495445B01",
+      "mark": "reference",
+      "pen": "Same as NL25750, received 2 May",
       "currency": "EUR",
       "invoice": {
         "reference": "NL 25750",
@@ -270,6 +305,7 @@
         "item": "Hex bolt M8x40, stainless",
         "quantity": 355.0,
         "price": 96.25,
+        "amount": 34168.75,
         "discounts": [
           3.82,
           3.61,
@@ -305,17 +341,20 @@
         {
           "received": "2026-05-02",
           "reference": "NL25750",
-          "gross": 35385.04
+          "gross": 35385.04,
+          "same": true
         },
         {
           "received": "2026-04-20",
           "reference": "NL18469",
-          "gross": 31745.8
+          "gross": 31745.8,
+          "same": false
         },
         {
           "received": "2026-05-06",
           "reference": "NL79077",
-          "gross": 46237.27
+          "gross": 46237.27,
+          "same": false
         }
       ],
       "should_pay": false,
@@ -334,6 +373,10 @@
     {
       "invoice_id": "INV-00087",
       "supplier": "Delta Componenten B.V.",
+      "country": "NL",
+      "tax_id": "NL004495445B01",
+      "mark": "delivery",
+      "pen": "Nothing delivered yet",
       "currency": "EUR",
       "invoice": {
         "reference": "NL62556",
@@ -342,6 +385,7 @@
         "item": "Drive belt, toothed 1400mm",
         "quantity": 231.0,
         "price": 94.2,
+        "amount": 21760.2,
         "discounts": [
           2.28,
           3.27
@@ -370,17 +414,20 @@
         {
           "received": "2026-04-14",
           "reference": "NL38707",
-          "gross": 23446.15
+          "gross": 23446.15,
+          "same": false
         },
         {
           "received": "2026-04-20",
           "reference": "NL18469",
-          "gross": 31745.8
+          "gross": 31745.8,
+          "same": false
         },
         {
           "received": "2026-05-02",
           "reference": "NL25750",
-          "gross": 35385.04
+          "gross": 35385.04,
+          "same": false
         }
       ],
       "should_pay": false,
